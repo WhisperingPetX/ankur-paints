@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";
+import { X } from "lucide-react";
 import confetti from "canvas-confetti";
 
 interface GoogleUser {
@@ -23,34 +23,22 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
   onSuccess,
 }) => {
   const [loading, setLoading] = useState(false);
-  const [selectedAccount, setSelectedAccount] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
 
   if (!isOpen) return null;
 
-  const accounts: GoogleUser[] = [
-    {
-      name: "Rajesh Gupta",
-      email: "rajesh.gupta@hardwaremart.in",
-      role: "Authorized Retail Dealer (Delhi NCR)",
-      avatar: "R",
-    },
-    {
-      name: "Er. Vikram Malhotra",
-      email: "vikram.architects@gmail.com",
-      role: "Chief Architectural Consultant",
-      avatar: "V",
-    },
-    {
-      name: "Priya Sharma",
-      email: "priya.sharma.homes@gmail.com",
-      role: "Verified Homeowner",
-      avatar: "P",
-    },
-  ];
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim()) return;
 
-  const handleSelect = (user: GoogleUser) => {
-    setSelectedAccount(user.email);
     setLoading(true);
+    const user: GoogleUser = {
+      name: name.trim(),
+      email: email.trim(),
+      role: "Google Account User",
+      avatar: name.trim()[0].toUpperCase(),
+    };
 
     setTimeout(() => {
       setLoading(false);
@@ -60,19 +48,20 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
         origin: { y: 0.6 },
         colors: ["#4285F4", "#34A853", "#FBBC05", "#EA4335"],
       });
+      setName("");
+      setEmail("");
       onSuccess(user);
       onClose();
-    }, 700);
+    }, 600);
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative w-full max-w-sm bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100 text-left">
-        
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          className="absolute top-5 right-5 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -104,44 +93,56 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
           </div>
         </div>
 
-        {/* Account Selector */}
-        <div className="py-4 space-y-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block px-1">
-            Choose an account
-          </span>
+        {/* Direct Google Sign-in Form */}
+        <form onSubmit={handleSubmit} className="py-5 space-y-4">
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              Full Name
+            </label>
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Enter your name"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#4285F4]"
+            />
+          </div>
 
-          {accounts.map((acc) => {
-            const isSelected = selectedAccount === acc.email;
-            return (
-              <button
-                key={acc.email}
-                onClick={() => handleSelect(acc)}
-                disabled={loading}
-                className="w-full p-3 rounded-2xl border border-slate-200/90 hover:border-[#4285F4] hover:bg-blue-50/40 flex items-center gap-3.5 transition-all text-left group"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#004B87] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
-                  {acc.avatar}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs font-bold text-slate-900 group-hover:text-[#4285F4] truncate">
-                    {acc.name}
-                  </div>
-                  <div className="text-[11px] text-slate-500 truncate">{acc.email}</div>
-                  <div className="text-[10px] text-[#E8501E] font-semibold mt-0.5">{acc.role}</div>
-                </div>
-                {isSelected && loading && (
-                  <div className="w-4 h-4 border-2 border-[#4285F4] border-t-transparent rounded-full animate-spin shrink-0" />
-                )}
-              </button>
-            );
-          })}
-        </div>
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              Google Email
+            </label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your.email@gmail.com"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#4285F4]"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3 rounded-xl bg-[#4285F4] hover:bg-blue-600 text-white text-sm font-bold shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+          >
+            {loading ? (
+              <>
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <span>Signing in...</span>
+              </>
+            ) : (
+              <span>Continue with Google</span>
+            )}
+          </button>
+        </form>
 
         {/* Google Privacy Note */}
-        <div className="pt-2 text-center text-[10px] text-slate-400 leading-relaxed border-t border-slate-100">
+        <div className="pt-3 text-center text-[10px] text-slate-400 leading-relaxed border-t border-slate-100">
           To continue, Google will share your name, email address, and language preference with Ankur Paints.
         </div>
-
       </div>
     </div>
   );

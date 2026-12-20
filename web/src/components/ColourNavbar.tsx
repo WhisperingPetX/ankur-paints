@@ -6,12 +6,14 @@ import { Search, LogOut, Menu, X, Sparkles } from "lucide-react";
 
 interface ColourNavbarProps {
   onOpenGoogleAuth: () => void;
+  onOpenAdminLogin: () => void;
   currentUser: { name: string; email: string } | null;
   onLogout: () => void;
 }
 
 export const ColourNavbar: React.FC<ColourNavbarProps> = ({
   onOpenGoogleAuth,
+  onOpenAdminLogin,
   currentUser,
   onLogout,
 }) => {
@@ -68,17 +70,8 @@ export const ColourNavbar: React.FC<ColourNavbarProps> = ({
           })}
         </nav>
 
-        {/* Right Actions: Search + Login + Sign in with Google */}
+        {/* Right Actions: Login + Sign in with Google */}
         <div className="flex items-center gap-3">
-          
-          {/* Search Button */}
-          <button
-            className="p-2 text-slate-600 hover:text-[#004B87] hover:bg-slate-100 rounded-full transition-colors"
-            title="Search Products & Shades"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-
           {/* User Logged In State or Login Buttons */}
           {currentUser ? (
             <div className="flex items-center gap-3 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full">
@@ -98,10 +91,10 @@ export const ColourNavbar: React.FC<ColourNavbarProps> = ({
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              {/* Dark Login Pill Button */}
+              {/* Dark Admin Login Pill Button */}
               <button
-                onClick={onOpenGoogleAuth}
-                className="px-5 py-2 rounded-full bg-[#0B132B] hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all"
+                onClick={onOpenAdminLogin}
+                className="px-5 py-2 rounded-full bg-[#0B132B] hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
               >
                 Login
               </button>
