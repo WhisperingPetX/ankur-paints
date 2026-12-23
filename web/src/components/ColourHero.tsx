@@ -13,7 +13,6 @@ export const ColourHero: React.FC = () => {
             alt="Ankur Paints and Inks Private Limited - Colours for a Better Tomorrow"
             fill
             priority
-            quality={100}
             quality={85}
             className="object-contain object-center [image-rendering:-webkit-optimize-contrast]"
             sizes="(max-width: 1200px) 100vw, 1152px"

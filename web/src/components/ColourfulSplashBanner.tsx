@@ -21,7 +21,6 @@ export const ColourfulSplashBanner: React.FC<ColourfulSplashBannerProps> = ({
           alt="The Vibrant Heritage and Living Colours of India"
           fill
           priority
-          quality={100}
           quality={85}
           className="object-cover object-center brightness-[0.55] [image-rendering:-webkit-optimize-contrast]"
           sizes="100vw"

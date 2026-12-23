@@ -76,7 +76,6 @@ export const PaintRangeSection: React.FC = () => {
                     src={cat.img}
                     alt={cat.title}
                     fill
-                    quality={100}
                     quality={85}
                     className="object-cover group-hover:scale-105 transition-transform duration-500 [image-rendering:-webkit-optimize-contrast]"
                   />

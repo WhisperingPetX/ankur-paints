@@ -36,7 +36,6 @@ export const ApprovedSpacesShowcase: React.FC = () => {
                 src="/branding/grand_interior_heritage_hall.jpg"
                 alt="Ankur Paints Grand Architectural Interior Hall"
                 fill
-                quality={100}
                 quality={85}
                 priority
                 className="object-cover group-hover:scale-105 transition-transform duration-700 [image-rendering:-webkit-optimize-contrast]"
@@ -102,7 +101,6 @@ export const ApprovedSpacesShowcase: React.FC = () => {
                 src="/branding/contemporary_jali_villa_exterior.jpg"
                 alt="Ankur Paints Contemporary Luxury Jali Villa Exterior"
                 fill
-                quality={100}
                 quality={85}
                 className="object-cover object-[center_35%] group-hover:scale-105 transition-transform duration-700 [image-rendering:-webkit-optimize-contrast]"
               />
@@ -121,7 +119,6 @@ export const ApprovedSpacesShowcase: React.FC = () => {
                 src="/branding/industrial_high_build_epoxy.jpg"
                 alt="Ankur Paints Heavy-Duty Industrial Flooring and Steel Coatings"
                 fill
-                quality={100}
                 quality={85}
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700 [image-rendering:-webkit-optimize-contrast]"
               />
@@ -186,7 +183,6 @@ export const ApprovedSpacesShowcase: React.FC = () => {
                 src="/branding/luxury_wood_finish_lounge.jpg"
                 alt="Ankur Paints Luxury Wood Finishes and Natural Timber Lounge"
                 fill
-                quality={100}
                 quality={85}
                 className="object-cover object-[center_65%] group-hover:scale-105 transition-transform duration-700 [image-rendering:-webkit-optimize-contrast]"
               />
