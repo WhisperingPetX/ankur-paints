@@ -160,9 +160,18 @@ export const ColourNavbar: React.FC<ColourNavbarProps> = ({
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                onOpenGoogleAuth();
+                onOpenAdminLogin();
               }}
               className="w-full py-2.5 rounded-xl bg-[#0B132B] text-white text-xs font-bold"
+            >
+              Login (Admin)
+            </button>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenGoogleAuth();
+              }}
+              className="w-full py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-bold"
             >
               Sign in with Google
             </button>

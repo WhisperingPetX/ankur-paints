@@ -293,14 +293,14 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab("gallery")}
-              className={`hidden sm:flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "gallery"
                   ? "bg-slate-900 text-white"
                   : "text-slate-600 hover:bg-slate-100"
               }`}
             >
               <ImageIcon className="w-3.5 h-3.5" />
-              <span>Gallery</span>
+              <span className="hidden sm:inline">Gallery</span>
             </button>
 
             <button
