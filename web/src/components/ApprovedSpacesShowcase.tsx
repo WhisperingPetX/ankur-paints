@@ -37,7 +37,7 @@ export const ApprovedSpacesShowcase: React.FC = () => {
                 alt="Ankur Paints Grand Architectural Interior Hall"
                 fill
                 quality={100}
-                unoptimized={true}
+                quality={85}
                 priority
                 className="object-cover group-hover:scale-105 transition-transform duration-700 [image-rendering:-webkit-optimize-contrast]"
               />
@@ -103,7 +103,7 @@ export const ApprovedSpacesShowcase: React.FC = () => {
                 alt="Ankur Paints Contemporary Luxury Jali Villa Exterior"
                 fill
                 quality={100}
-                unoptimized={true}
+                quality={85}
                 className="object-cover object-[center_35%] group-hover:scale-105 transition-transform duration-700 [image-rendering:-webkit-optimize-contrast]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
@@ -122,7 +122,7 @@ export const ApprovedSpacesShowcase: React.FC = () => {
                 alt="Ankur Paints Heavy-Duty Industrial Flooring and Steel Coatings"
                 fill
                 quality={100}
-                unoptimized={true}
+                quality={85}
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700 [image-rendering:-webkit-optimize-contrast]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
@@ -187,7 +187,7 @@ export const ApprovedSpacesShowcase: React.FC = () => {
                 alt="Ankur Paints Luxury Wood Finishes and Natural Timber Lounge"
                 fill
                 quality={100}
-                unoptimized={true}
+                quality={85}
                 className="object-cover object-[center_65%] group-hover:scale-105 transition-transform duration-700 [image-rendering:-webkit-optimize-contrast]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />

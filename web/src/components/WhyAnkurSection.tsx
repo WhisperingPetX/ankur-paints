@@ -125,7 +125,7 @@ export const WhyAnkurSection: React.FC = () => {
                       alt={photo.title}
                       fill
                       quality={100}
-                      unoptimized={true}
+                      quality={85}
                       priority={idx <= 1}
                       className={`object-cover ${photo.objectPosition} [image-rendering:-webkit-optimize-contrast]`}
                     />
@@ -190,7 +190,7 @@ export const WhyAnkurSection: React.FC = () => {
                   alt="Ankur Paints Rainbow Paintbrush"
                   fill
                   quality={100}
-                  unoptimized={true}
+                  quality={85}
                   priority
                   className="object-contain [image-rendering:-webkit-optimize-contrast]"
                 />

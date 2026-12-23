@@ -22,7 +22,7 @@ export const ColourfulSplashBanner: React.FC<ColourfulSplashBannerProps> = ({
           fill
           priority
           quality={100}
-          unoptimized={true}
+          quality={85}
           className="object-cover object-center brightness-[0.55] [image-rendering:-webkit-optimize-contrast]"
           sizes="100vw"
         />

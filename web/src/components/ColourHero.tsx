@@ -14,7 +14,7 @@ export const ColourHero: React.FC = () => {
             fill
             priority
             quality={100}
-            unoptimized={true}
+            quality={85}
             className="object-contain object-center [image-rendering:-webkit-optimize-contrast]"
             sizes="(max-width: 1200px) 100vw, 1152px"
           />
