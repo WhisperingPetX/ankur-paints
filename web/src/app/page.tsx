@@ -70,6 +70,18 @@ export default function Home() {
     };
   }, []);
 
+  const handleDirectGoogleLogin = async () => {
+    await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: typeof window !== "undefined" ? window.location.origin : undefined,
+        queryParams: {
+          prompt: "select_account",
+        },
+      },
+    });
+  };
+
   if (activeView === "user-dashboard" && currentUser) {
     return (
       <UserDashboard
@@ -101,7 +113,7 @@ export default function Home() {
     <main className="min-h-screen bg-white text-slate-800 flex flex-col selection:bg-[#E8501E] selection:text-white">
       {/* 1. Header with Vector SVG Ankur Logo & Admin/Google Login */}
       <ColourNavbar
-        onOpenGoogleAuth={() => setGoogleAuthOpen(true)}
+        onOpenGoogleAuth={handleDirectGoogleLogin}
         onOpenAdminLogin={() => {
           if (isAdmin) {
             setActiveView("admin-dashboard");
@@ -132,7 +144,7 @@ export default function Home() {
       <ApprovedSpacesShowcase />
 
       {/* 7. Full-Color Rainbow Splash Wave Banner: "LET'S COLOUR YOUR WORLD" */}
-      <ColourfulSplashBanner onOpenGoogleAuth={() => setGoogleAuthOpen(true)} />
+      <ColourfulSplashBanner onOpenGoogleAuth={handleDirectGoogleLogin} />
 
       {/* 8. Dark Luxury Footer */}
       <ColourFooter />
