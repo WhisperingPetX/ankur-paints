@@ -113,12 +113,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const showToast = (msg: string) => {
     setSavedMsg(msg);
     setTimeout(() => setSavedMsg(""), 3000);
-    const primaryPhone = adminPhones[0] || "Admin";
-    const actorName = contactNames[primaryPhone] || "Admin";
     const entry = {
       id: `act-${Date.now()}`,
       text: msg,
-      actor: `${actorName} (${primaryPhone})`,
+      actor: "Admin (vinayaksingh2077@gmail.com)",
       time: new Date().toLocaleString("en-IN", {
         dateStyle: "medium",
         timeStyle: "short",
