@@ -1,46 +1,58 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, ShieldCheck, AlertCircle } from "lucide-react";
+import { X, Mail, ShieldCheck, AlertCircle } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 interface AdminLoginModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSuccess?: () => void;
+  onSuccess: () => void;
 }
+
+const PRIMARY_ADMIN_EMAIL = "vinayaksingh2077@gmail.com";
 
 export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   isOpen,
   onClose,
+  onSuccess,
 }) => {
+  const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
 
-  const handleAdminGoogleLogin = async () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     setError("");
     setLoading(true);
+
+    const cleanEmail = email.trim().toLowerCase();
+
     try {
-      localStorage.setItem("ankur_login_intent", "admin");
-      const { error: authError } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: typeof window !== "undefined" ? window.location.origin : undefined,
-          queryParams: {
-            prompt: "select_account",
-          },
-        },
-      });
-      if (authError) {
-        localStorage.removeItem("ankur_login_intent");
-        setError(authError.message);
-        setLoading(false);
+      let isAllowed = cleanEmail === PRIMARY_ADMIN_EMAIL.toLowerCase();
+
+      if (!isAllowed) {
+        const { data } = await supabase
+          .from("team_members")
+          .select("email")
+          .ilike("email", cleanEmail);
+        if (data && data.length > 0) {
+          isAllowed = true;
+        }
+      }
+
+      if (isAllowed) {
+        setEmail("");
+        onSuccess();
+        onClose();
+      } else {
+        setError("You are not an Admin.");
       }
     } catch {
-      localStorage.removeItem("ankur_login_intent");
-      setError("Failed to start Admin Google Sign-In.");
+      setError("Unable to verify Admin email. Please try again.");
+    } finally {
       setLoading(false);
     }
   };
@@ -61,31 +73,43 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
           </div>
           <h3 className="text-lg font-extrabold text-slate-900">Admin Portal Login</h3>
           <p className="text-xs text-slate-500">
-            Sign in with your authorized Admin Google account
+            Enter your authorized Admin Email to continue
           </p>
         </div>
 
-        <div className="mt-5 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {error && (
-            <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+            <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              Admin Email
+            </label>
+            <div className="relative">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your admin email"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B132B]"
+              />
+              <Mail className="w-4 h-4 text-slate-400 absolute right-3.5 top-3" />
+            </div>
+          </div>
+
           <button
-            type="button"
-            onClick={handleAdminGoogleLogin}
+            type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-[#0B132B] hover:bg-slate-800 text-white text-sm font-bold shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-[#0B132B] hover:bg-slate-800 text-white text-sm font-bold shadow-md transition-all cursor-pointer"
           >
-            {loading ? (
-              <span>Redirecting to Google...</span>
-            ) : (
-              <span>Continue with Google (Admin)</span>
-            )}
+            {loading ? "Checking..." : "Login as Admin"}
           </button>
-        </div>
+        </form>
       </div>
     </div>
   );
