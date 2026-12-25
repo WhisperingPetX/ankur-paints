@@ -116,7 +116,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     const entry = {
       id: `act-${Date.now()}`,
       text: msg,
-      actor: "Admin (vinayaksingh2077@gmail.com)",
+      actor: "Admin (anujsingh1983@gmail.com)",
       time: new Date().toLocaleString("en-IN", {
         dateStyle: "medium",
         timeStyle: "short",
@@ -1122,7 +1122,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-50/70 border border-blue-100 text-xs font-bold text-slate-800">
-                    <span>Primary Admin — vinayaksingh2077@gmail.com</span>
+                    <span>Primary Admin — anujsingh1983@gmail.com</span>
                     <span className="text-[10px] text-[#004B87] uppercase">Owner</span>
                   </div>
                   {adminMembers.map((m) => (

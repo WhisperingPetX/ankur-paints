@@ -10,7 +10,7 @@ interface AdminLoginModalProps {
   onSuccess: () => void;
 }
 
-const PRIMARY_ADMIN_EMAIL = "vinayaksingh2077@gmail.com";
+const PRIMARY_ADMIN_EMAIL = "anujsingh1983@gmail.com";
 
 export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   isOpen,
