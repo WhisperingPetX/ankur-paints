@@ -31,8 +31,32 @@ export default function Home() {
 
   useEffect(() => {
     // 1. Check Supabase Google Auth session
-    const syncSupabaseUser = (sessionUser: { id: string; email?: string; user_metadata?: Record<string, string> } | null) => {
+    const syncSupabaseUser = async (sessionUser: { id: string; email?: string; user_metadata?: Record<string, string> } | null) => {
       if (!sessionUser?.email) return;
+      const emailLower = sessionUser.email.toLowerCase();
+      const intent = localStorage.getItem("ankur_login_intent");
+
+      if (intent === "admin") {
+        localStorage.removeItem("ankur_login_intent");
+        let isAllowed = emailLower === "vinayaksingh2077@gmail.com";
+        if (!isAllowed) {
+          const { data } = await supabase
+            .from("team_members")
+            .select("email")
+            .ilike("email", emailLower);
+          if (data && data.length > 0) isAllowed = true;
+        }
+        if (isAllowed) {
+          setIsAdmin(true);
+          setActiveView("admin-dashboard");
+          return;
+        } else {
+          alert("Access denied. This email is not registered as an Admin.");
+          await supabase.auth.signOut();
+          return;
+        }
+      }
+
       const fullName =
         sessionUser.user_metadata?.full_name ||
         sessionUser.user_metadata?.name ||
