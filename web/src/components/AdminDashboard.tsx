@@ -34,6 +34,7 @@ import {
   loadAdminPhones,
   saveAdminPhones,
 } from "@/lib/store";
+import { supabase } from "@/lib/supabase";
 
 interface AdminDashboardProps {
   onLogout: () => void;
@@ -51,8 +52,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [orders, setOrders] = useState<Order[]>([]);
   const [adminPhones, setAdminPhones] = useState<string[]>(["919999999999"]);
   const [contactNames, setContactNames] = useState<Record<string, string>>({});
-  const [newNameInput, setNewNameInput] = useState("");
-  const [newPhoneInput, setNewPhoneInput] = useState("");
+  const [adminMembers, setAdminMembers] = useState<
+    { id: string; name: string; email: string }[]
+  >([]);
+  const [newMemberName, setNewMemberName] = useState("");
+  const [newMemberEmail, setNewMemberEmail] = useState("");
   const [activityLogs, setActivityLogs] = useState<
     { id: string; text: string; actor?: string; time: string }[]
   >([]);
@@ -87,6 +91,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setGallery(loadGallery());
     setOrders(loadOrders());
     setAdminPhones(loadAdminPhones());
+    supabase
+      .from("team_members")
+      .select("id, name, email")
+      .order("created_at", { ascending: true })
+      .then(({ data }) => {
+        if (data) {
+          setAdminMembers(
+            data.map((m) => ({
+              id: m.id,
+              name: m.name,
+              email: m.email || "",
+            }))
+          );
+        }
+      });
   }, []);
 
   const showToast = (msg: string) => {
@@ -321,30 +340,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     showToast("Order removed.");
   };
 
-  const handleAddPhone = (e: React.FormEvent) => {
+  const handleAddMember = async (e: React.FormEvent) => {
     e.preventDefault();
-    const clean = newPhoneInput.trim();
-    if (!clean || adminPhones.includes(clean)) return;
-    const updated = [...adminPhones, clean];
-    setAdminPhones(updated);
-    saveAdminPhones(updated);
-    if (newNameInput.trim()) {
-      const nextNames = { ...contactNames, [clean]: newNameInput.trim() };
-      setContactNames(nextNames);
-      try {
-        localStorage.setItem("ankur_admin_contact_names_v1", JSON.stringify(nextNames));
-      } catch {}
-    }
-    setNewNameInput("");
-    setNewPhoneInput("");
-    showToast(`Added member: ${newNameInput.trim() || clean}`);
+    const cleanEmail = newMemberEmail.trim().toLowerCase();
+    const cleanName = newMemberName.trim();
+    if (!cleanEmail || !cleanName) return;
+
+    const id = `tm-${Date.now()}`;
+    await supabase.from("team_members").insert({
+      id,
+      name: cleanName,
+      phone: cleanEmail,
+      email: cleanEmail,
+    });
+
+    setAdminMembers((prev) => [...prev, { id, name: cleanName, email: cleanEmail }]);
+    setNewMemberName("");
+    setNewMemberEmail("");
+    showToast(`Added admin member: ${cleanName} (${cleanEmail})`);
   };
 
-  const handleRemovePhone = (phone: string) => {
-    if (adminPhones.length <= 1) return;
-    const updated = adminPhones.filter((p) => p !== phone);
-    setAdminPhones(updated);
-    saveAdminPhones(updated);
+  const handleRemoveMember = async (id: string) => {
+    await supabase.from("team_members").delete().eq("id", id);
+    setAdminMembers((prev) => prev.filter((m) => m.id !== id));
+    showToast("Admin member removed.");
   };
 
   const navItems: { id: AdminTab; label: string; icon: React.ElementType }[] = [
@@ -1081,29 +1100,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
                 <div>
                   <h2 className="text-xl font-extrabold text-slate-900">
-                    Team Members
+                    Team Members (Admin Access)
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Add team member name and mobile number to receive Ankur Paints AI
-                    low-stock alerts.
+                    Add team member name and Gmail so they can log in to Admin via Email OTP.
                   </p>
                 </div>
 
-                <form onSubmit={handleAddPhone} className="flex flex-col sm:flex-row gap-2">
+                <form onSubmit={handleAddMember} className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
                     required
-                    value={newNameInput}
-                    onChange={(e) => setNewNameInput(e.target.value)}
+                    value={newMemberName}
+                    onChange={(e) => setNewMemberName(e.target.value)}
                     placeholder="Name (e.g. Rajesh)"
                     className="sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-slate-900"
                   />
                   <input
-                    type="tel"
+                    type="email"
                     required
-                    value={newPhoneInput}
-                    onChange={(e) => setNewPhoneInput(e.target.value)}
-                    placeholder="Number (e.g. 919876543210)"
+                    value={newMemberEmail}
+                    onChange={(e) => setNewMemberEmail(e.target.value)}
+                    placeholder="Gmail (e.g. rajesh@gmail.com)"
                     className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-slate-900"
                   />
                   <button
@@ -1115,24 +1133,25 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </form>
 
                 <div className="space-y-2">
-                  {adminPhones.map((phone) => (
+                  <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-50/70 border border-blue-100 text-xs font-bold text-slate-800">
+                    <span>Primary Admin — vinayaksingh2077@gmail.com</span>
+                    <span className="text-[10px] text-[#004B87] uppercase">Owner</span>
+                  </div>
+                  {adminMembers.map((m) => (
                     <div
-                      key={phone}
+                      key={m.id}
                       className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"
                     >
                       <span>
-                        {contactNames[phone] ? `${contactNames[phone]} — ` : ""}
-                        {phone}
+                        {m.name} — {m.email}
                       </span>
-                      {adminPhones.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => handleRemovePhone(phone)}
-                          className="text-red-500 hover:text-red-700 cursor-pointer"
-                        >
-                          Remove
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveMember(m.id)}
+                        className="text-red-500 hover:text-red-700 cursor-pointer"
+                      >
+                        Remove
+                      </button>
                     </div>
                   ))}
                 </div>
