@@ -137,7 +137,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="vinayaksingh2077@gmail.com"
+                  placeholder="Enter your admin email"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B132B]"
                 />
                 <Mail className="w-4 h-4 text-slate-400 absolute right-3.5 top-3" />
