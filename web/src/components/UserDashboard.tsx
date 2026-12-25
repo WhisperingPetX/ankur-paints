@@ -24,14 +24,19 @@ import {
   GalleryPhoto,
   CartItem,
   Order,
-  loadProducts,
-  loadGallery,
-  loadOrders,
-  saveOrders,
 } from "@/lib/store";
+import {
+  fetchProducts,
+  fetchGallery,
+  fetchUserOrders,
+  insertOrder,
+  deleteOrderById,
+  fetchUserProfile,
+  upsertUserProfile,
+} from "@/lib/supabaseStore";
 
 interface UserDashboardProps {
-  user: { name: string; email: string; avatar: string; role?: string };
+  user: { id: string; name: string; email: string; avatar: string; role?: string };
   onLogout: () => void;
   onBackToSite: () => void;
 }
@@ -70,19 +75,20 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
   ];
 
   useEffect(() => {
-    const syncAll = () => {
-      setProducts(loadProducts());
-      setGallery(loadGallery());
-      setOrders(loadOrders());
-      try {
-        const savedPhoto = localStorage.getItem(`ankur_profile_photo_${user.email}`);
-        if (savedPhoto) setProfilePhoto(savedPhoto);
-      } catch {}
+    const loadAll = async () => {
+      const [prods, gal, ords, prof] = await Promise.all([
+        fetchProducts(),
+        fetchGallery(),
+        fetchUserOrders(user.id),
+        fetchUserProfile(user.id),
+      ]);
+      setProducts(prods);
+      setGallery(gal);
+      setOrders(ords);
+      if (prof?.avatar_url) setProfilePhoto(prof.avatar_url);
     };
-    syncAll();
-    window.addEventListener("storage", syncAll);
-    return () => window.removeEventListener("storage", syncAll);
-  }, [user.email]);
+    loadAll();
+  }, [user.id]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -164,7 +170,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
   const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
-  const handlePlaceOrder = (e: React.FormEvent) => {
+  const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (cart.length === 0) return;
 
@@ -183,9 +189,8 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
       }),
     };
 
-    const updatedOrders = [newOrder, ...orders];
-    setOrders(updatedOrders);
-    saveOrders(updatedOrders);
+    await insertOrder(newOrder, user.id);
+    setOrders((prev) => [newOrder, ...prev]);
     setCart([]);
     setPhone("");
     setAddress("");
@@ -193,12 +198,11 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
     setTimeout(() => setOrderPlacedSuccess(false), 4000);
   };
 
-  const myOrders = orders.filter((o) => o.customerEmail === user.email);
+  const myOrders = orders;
 
-  const handleDeleteOrder = (orderId: string) => {
-    const updated = orders.filter((o) => o.id !== orderId);
-    setOrders(updated);
-    saveOrders(updated);
+  const handleDeleteOrder = async (orderId: string) => {
+    await deleteOrderById(orderId);
+    setOrders((prev) => prev.filter((o) => o.id !== orderId));
   };
 
   const handleUseCurrentLocation = () => {
@@ -803,10 +807,10 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           const file = e.target.files?.[0];
                           if (!file) return;
                           const reader = new FileReader();
-                          reader.onload = () => {
+                          reader.onload = async () => {
                             const dataUrl = reader.result as string;
                             setProfilePhoto(dataUrl);
-                            localStorage.setItem(`ankur_profile_photo_${user.email}`, dataUrl);
+                            await upsertUserProfile(user.id, user.name, dataUrl);
                             setPhotoMenuOpen(false);
                           };
                           reader.readAsDataURL(file);
@@ -825,10 +829,10 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           const file = e.target.files?.[0];
                           if (!file) return;
                           const reader = new FileReader();
-                          reader.onload = () => {
+                          reader.onload = async () => {
                             const dataUrl = reader.result as string;
                             setProfilePhoto(dataUrl);
-                            localStorage.setItem(`ankur_profile_photo_${user.email}`, dataUrl);
+                            await upsertUserProfile(user.id, user.name, dataUrl);
                             setPhotoMenuOpen(false);
                           };
                           reader.readAsDataURL(file);

@@ -22,6 +22,7 @@ export default function Home() {
   const [activeView, setActiveView] = useState<"landing" | "user-dashboard" | "admin-dashboard">("landing");
 
   const [currentUser, setCurrentUser] = useState<{
+    id: string;
     name: string;
     email: string;
     avatar: string;
@@ -30,13 +31,14 @@ export default function Home() {
 
   useEffect(() => {
     // 1. Check Supabase Google Auth session
-    const syncSupabaseUser = (sessionUser: { email?: string; user_metadata?: Record<string, string> } | null) => {
+    const syncSupabaseUser = (sessionUser: { id: string; email?: string; user_metadata?: Record<string, string> } | null) => {
       if (!sessionUser?.email) return;
       const fullName =
         sessionUser.user_metadata?.full_name ||
         sessionUser.user_metadata?.name ||
         sessionUser.email.split("@")[0];
       setCurrentUser({
+        id: sessionUser.id,
         name: fullName,
         email: sessionUser.email,
         avatar: fullName[0]?.toUpperCase() || "U",
