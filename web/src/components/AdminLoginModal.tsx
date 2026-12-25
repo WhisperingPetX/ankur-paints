@@ -17,23 +17,35 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   const [adminId, setAdminId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setLoading(true);
 
-    const validEmail = adminId.trim().toLowerCase() === "admin@ankurpaints.com" || adminId.trim().toLowerCase() === "admin";
-    const validPass = password === "ankur@2026" || password === "admin123";
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: adminId.trim(), password }),
+      });
+      const data = await res.json();
 
-    if (validEmail && validPass) {
-      setAdminId("");
-      setPassword("");
-      onSuccess();
-      onClose();
-    } else {
-      setError("Invalid Admin credentials. Only authorized administrators can sign in here.");
+      if (res.ok && data.ok) {
+        setAdminId("");
+        setPassword("");
+        onSuccess();
+        onClose();
+      } else {
+        setError(data.error || "Invalid Admin credentials.");
+      }
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -42,7 +54,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
       <div className="relative w-full max-w-sm bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          className="absolute top-5 right-5 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -67,10 +79,10 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              Admin ID / Email
+              Admin Email
             </label>
             <input
-              type="text"
+              type="email"
               required
               value={adminId}
               onChange={(e) => setAdminId(e.target.value)}
@@ -98,23 +110,11 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
 
           <button
             type="submit"
+            disabled={loading}
             className="w-full py-3 rounded-xl bg-[#0B132B] hover:bg-slate-800 text-white text-sm font-bold shadow-md transition-all cursor-pointer"
           >
-            Sign In as Admin
+            {loading ? "Verifying..." : "Sign In as Admin"}
           </button>
-
-          <div className="pt-2 text-center">
-            <button
-              type="button"
-              onClick={() => {
-                setAdminId("admin@ankurpaints.com");
-                setPassword("ankur@2026");
-              }}
-              className="text-[11px] font-semibold text-slate-400 hover:text-slate-700 underline cursor-pointer"
-            >
-              Use Demo Admin Credentials
-            </button>
-          </div>
         </form>
       </div>
     </div>

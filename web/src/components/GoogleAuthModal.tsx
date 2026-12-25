@@ -1,58 +1,42 @@
 "use client";
 
 import React, { useState } from "react";
-import { X } from "lucide-react";
-import confetti from "canvas-confetti";
-
-interface GoogleUser {
-  name: string;
-  email: string;
-  role: string;
-  avatar: string;
-}
+import { X, AlertCircle } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 
 interface GoogleAuthModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSuccess: (user: GoogleUser) => void;
+  onSuccess?: (user: { name: string; email: string; role: string; avatar: string }) => void;
 }
 
 export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
   isOpen,
   onClose,
-  onSuccess,
 }) => {
   const [loading, setLoading] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-
+  const handleGoogleLogin = async () => {
+    setError("");
     setLoading(true);
-    const user: GoogleUser = {
-      name: name.trim(),
-      email: email.trim(),
-      role: "Google Account User",
-      avatar: name.trim()[0].toUpperCase(),
-    };
-
-    setTimeout(() => {
-      setLoading(false);
-      confetti({
-        particleCount: 90,
-        spread: 75,
-        origin: { y: 0.6 },
-        colors: ["#4285F4", "#34A853", "#FBBC05", "#EA4335"],
+    try {
+      const { error: authError } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: typeof window !== "undefined" ? window.location.origin : undefined,
+        },
       });
-      setName("");
-      setEmail("");
-      onSuccess(user);
-      onClose();
-    }, 600);
+      if (authError) {
+        setError(authError.message);
+        setLoading(false);
+      }
+    } catch {
+      setError("Failed to start Google sign-in. Please try again.");
+      setLoading(false);
+    }
   };
 
   return (
@@ -93,55 +77,34 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
           </div>
         </div>
 
-        {/* Direct Google Sign-in Form */}
-        <form onSubmit={handleSubmit} className="py-5 space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              Full Name
-            </label>
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Enter your name"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#4285F4]"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              Google Email
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your.email@gmail.com"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#4285F4]"
-            />
-          </div>
+        <div className="py-5 space-y-4">
+          {error && (
+            <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{error}</span>
+            </div>
+          )}
 
           <button
-            type="submit"
+            type="button"
+            onClick={handleGoogleLogin}
             disabled={loading}
             className="w-full py-3 rounded-xl bg-[#4285F4] hover:bg-blue-600 text-white text-sm font-bold shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
           >
             {loading ? (
               <>
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                <span>Signing in...</span>
+                <span>Redirecting to Google...</span>
               </>
             ) : (
               <span>Continue with Google</span>
             )}
           </button>
-        </form>
+        </div>
 
         {/* Google Privacy Note */}
         <div className="pt-3 text-center text-[10px] text-slate-400 leading-relaxed border-t border-slate-100">
-          To continue, Google will share your name, email address, and language preference with Ankur Paints.
+          To continue, Google will share your name and email address with Ankur Paints.
         </div>
       </div>
     </div>

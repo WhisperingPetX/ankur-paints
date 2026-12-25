@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ColourNavbar } from "@/components/ColourNavbar";
 import { ColourHero } from "@/components/ColourHero";
 import { CansLineupStrip } from "@/components/CansLineupStrip";
@@ -13,6 +13,7 @@ import { GoogleAuthModal } from "@/components/GoogleAuthModal";
 import { AdminLoginModal } from "@/components/AdminLoginModal";
 import { UserDashboard } from "@/components/UserDashboard";
 import { AdminDashboard } from "@/components/AdminDashboard";
+import { supabase } from "@/lib/supabase";
 
 export default function Home() {
   const [googleAuthOpen, setGoogleAuthOpen] = useState(false);
@@ -27,11 +28,54 @@ export default function Home() {
     role?: string;
   } | null>(null);
 
+  useEffect(() => {
+    // 1. Check Supabase Google Auth session
+    const syncSupabaseUser = (sessionUser: { email?: string; user_metadata?: Record<string, string> } | null) => {
+      if (!sessionUser?.email) return;
+      const fullName =
+        sessionUser.user_metadata?.full_name ||
+        sessionUser.user_metadata?.name ||
+        sessionUser.email.split("@")[0];
+      setCurrentUser({
+        name: fullName,
+        email: sessionUser.email,
+        avatar: fullName[0]?.toUpperCase() || "U",
+        role: "Google Account User",
+      });
+      setActiveView("user-dashboard");
+    };
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session?.user) {
+        syncSupabaseUser(data.session.user);
+      }
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        syncSupabaseUser(session.user);
+      }
+    });
+
+    // 2. Check Admin session cookie
+    fetch("/api/admin/session")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.authenticated) setIsAdmin(true);
+      })
+      .catch(() => {});
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
   if (activeView === "user-dashboard" && currentUser) {
     return (
       <UserDashboard
         user={currentUser}
-        onLogout={() => {
+        onLogout={async () => {
+          await supabase.auth.signOut();
           setCurrentUser(null);
           setActiveView("landing");
         }}
@@ -43,7 +87,8 @@ export default function Home() {
   if (activeView === "admin-dashboard" && isAdmin) {
     return (
       <AdminDashboard
-        onLogout={() => {
+        onLogout={async () => {
+          await fetch("/api/admin/logout", { method: "POST" });
           setIsAdmin(false);
           setActiveView("landing");
         }}
@@ -58,11 +103,17 @@ export default function Home() {
       <ColourNavbar
         onOpenGoogleAuth={() => setGoogleAuthOpen(true)}
         onOpenAdminLogin={() => {
-          setIsAdmin(true);
-          setActiveView("admin-dashboard");
+          if (isAdmin) {
+            setActiveView("admin-dashboard");
+          } else {
+            setAdminLoginOpen(true);
+          }
         }}
         currentUser={currentUser}
-        onLogout={() => setCurrentUser(null)}
+        onLogout={async () => {
+          await supabase.auth.signOut();
+          setCurrentUser(null);
+        }}
       />
 
       {/* 2. Master Hero: Official Ankur Paints Master Lineup Banner */}
@@ -90,10 +141,6 @@ export default function Home() {
       <GoogleAuthModal
         isOpen={googleAuthOpen}
         onClose={() => setGoogleAuthOpen(false)}
-        onSuccess={(user) => {
-          setCurrentUser(user);
-          setActiveView("user-dashboard");
-        }}
       />
 
       {/* 10. Admin-Only Login Modal */}
