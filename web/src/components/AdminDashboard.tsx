@@ -35,6 +35,11 @@ import {
   loadAdminPhones,
   saveAdminPhones,
 } from "@/lib/store";
+import {
+  fetchProducts,
+  upsertProduct,
+  deleteProductById,
+} from "@/lib/supabaseStore";
 import { supabase } from "@/lib/supabase";
 
 interface AdminDashboardProps {
@@ -84,12 +89,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const alertedIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    const loaded = loadProducts().map((p, idx) => ({
-      ...p,
-      maxStock: p.maxStock ?? 100,
-      stock: p.stock ?? (idx === 2 ? 18 : 80 - idx * 5),
-    }));
-    setProducts(loaded);
+    fetchProducts().then((loaded) => {
+      if (loaded.length > 0) {
+        setProducts(loaded);
+      }
+    });
     setGallery(loadGallery());
     setOrders(loadOrders());
     setAdminPhones(loadAdminPhones());
@@ -166,6 +170,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     });
     setProducts(updated);
     saveProducts(updated);
+    const changed = updated.find((p) => p.id === productId);
+    if (changed) upsertProduct(changed);
   };
 
   const updateMinStock = (productId: string, nextMin: number) => {
@@ -175,6 +181,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     );
     setProducts(updated);
     saveProducts(updated);
+    const changed = updated.find((p) => p.id === productId);
+    if (changed) upsertProduct(changed);
   };
 
   const getWhatsAppAlertUrl = (phone: string, items: Product[]) => {
@@ -224,6 +232,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     });
     setProducts(updated);
     saveProducts(updated);
+    const changed = updated.find((p) => p.id === productId);
+    if (changed) upsertProduct(changed);
   };
 
   const handleProductPhotoUpload = (
@@ -277,15 +287,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     showToast("New product added to Catalog & Inventory.");
   };
 
-  const handleSaveAllProducts = () => {
+  const handleSaveAllProducts = async () => {
     saveProducts(products);
+    await Promise.all(products.map((p) => upsertProduct(p)));
     showToast("All product prices saved.");
   };
 
-  const handleDeleteProduct = (productId: string) => {
+  const handleDeleteProduct = async (productId: string) => {
     const updated = products.filter((p) => p.id !== productId);
     setProducts(updated);
     saveProducts(updated);
+    await deleteProductById(productId);
     showToast("Product deleted.");
   };
 
