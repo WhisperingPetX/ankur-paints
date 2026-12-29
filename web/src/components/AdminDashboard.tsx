@@ -22,6 +22,8 @@ import {
   Minus,
   LogOut,
   RefreshCw,
+  ChevronDown,
+  ChevronRight,
 } from "lucide-react";
 import {
   Product,
@@ -70,6 +72,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   >([]);
   const [savedMsg, setSavedMsg] = useState("");
   const [refreshing, setRefreshing] = useState(false);
+  const [expandedProductId, setExpandedProductId] = useState<string | null>(null);
+  const [newSubWeight, setNewSubWeight] = useState("");
+  const [newSubQty, setNewSubQty] = useState("0");
   const pullStartYRef = useRef<number | null>(null);
 
   const handleRefresh = async () => {
@@ -636,76 +641,216 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       {products.map((p, idx) => {
                         const minStock = getMinStock(p);
                         const low = isLowStock(p);
+                        const isExpanded = expandedProductId === p.id;
+                        const subTypes = Object.entries(p.prices || {});
                         return (
-                          <tr key={p.id} className="hover:bg-slate-50/70">
-                            <td className="py-3.5 px-4 font-bold text-slate-500">
-                              {idx + 1}
-                            </td>
-                            <td className="py-3.5 px-4 font-bold text-slate-900">
-                              {p.name}
-                            </td>
-                            <td className="py-3.5 px-4">
-                              <div className="inline-flex items-center gap-1 border border-slate-200 rounded-lg bg-slate-50 px-1.5 py-1">
+                          <React.Fragment key={p.id}>
+                            <tr className="hover:bg-slate-50/70">
+                              <td className="py-3.5 px-4 font-bold text-slate-500">
+                                {idx + 1}
+                              </td>
+                              <td className="py-3.5 px-4">
                                 <button
+                                  type="button"
                                   onClick={() =>
-                                    updateProductStock(p.id, (p.stock ?? 0) - 5)
+                                    setExpandedProductId(isExpanded ? null : p.id)
                                   }
-                                  className="p-1 text-slate-600 hover:text-slate-900 cursor-pointer"
-                                  title="Decrease by 5"
+                                  className="inline-flex items-center gap-2 font-bold text-slate-900 hover:text-[#2563EB] transition-colors cursor-pointer text-left"
                                 >
-                                  <Minus className="w-3 h-3" />
+                                  {isExpanded ? (
+                                    <ChevronDown className="w-4 h-4 text-[#2563EB] shrink-0" />
+                                  ) : (
+                                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                                  )}
+                                  <span>{p.name}</span>
+                                  <span className="text-[10px] font-semibold text-slate-400">
+                                    ({subTypes.length})
+                                  </span>
                                 </button>
+                              </td>
+                              <td className="py-3.5 px-4">
+                                <div className="inline-flex items-center gap-1 border border-slate-200 rounded-lg bg-slate-50 px-1.5 py-1">
+                                  <button
+                                    onClick={() =>
+                                      updateProductStock(p.id, (p.stock ?? 0) - 5)
+                                    }
+                                    className="p-1 text-slate-600 hover:text-slate-900 cursor-pointer"
+                                    title="Decrease by 5"
+                                  >
+                                    <Minus className="w-3 h-3" />
+                                  </button>
+                                  <input
+                                    type="number"
+                                    min={0}
+                                    value={p.stock ?? 0}
+                                    onChange={(e) =>
+                                      updateProductStock(
+                                        p.id,
+                                        parseInt(e.target.value || "0", 10)
+                                      )
+                                    }
+                                    className="w-12 text-center text-xs font-extrabold text-slate-900 bg-white border border-slate-200 rounded py-0.5 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                                  />
+                                  <button
+                                    onClick={() =>
+                                      updateProductStock(p.id, (p.stock ?? 0) + 5)
+                                    }
+                                    className="p-1 text-slate-600 hover:text-slate-900 cursor-pointer"
+                                    title="Increase by 5"
+                                  >
+                                    <Plus className="w-3 h-3" />
+                                  </button>
+                                </div>
+                              </td>
+                              <td className="py-3.5 px-4 font-semibold text-slate-600">
                                 <input
                                   type="number"
                                   min={0}
-                                  value={p.stock ?? 0}
+                                  value={minStock}
                                   onChange={(e) =>
-                                    updateProductStock(
+                                    updateMinStock(
                                       p.id,
                                       parseInt(e.target.value || "0", 10)
                                     )
                                   }
-                                  className="w-12 text-center text-xs font-extrabold text-slate-900 bg-white border border-slate-200 rounded py-0.5 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                                  className="w-16 text-center text-xs font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-lg py-1 focus:outline-none focus:ring-1 focus:ring-slate-900"
                                 />
-                                <button
-                                  onClick={() =>
-                                    updateProductStock(p.id, (p.stock ?? 0) + 5)
-                                  }
-                                  className="p-1 text-slate-600 hover:text-slate-900 cursor-pointer"
-                                  title="Increase by 5"
-                                >
-                                  <Plus className="w-3 h-3" />
-                                </button>
-                              </div>
-                            </td>
-                            <td className="py-3.5 px-4 font-semibold text-slate-600">
-                              <input
-                                type="number"
-                                min={0}
-                                value={minStock}
-                                onChange={(e) =>
-                                  updateMinStock(
-                                    p.id,
-                                    parseInt(e.target.value || "0", 10)
-                                  )
-                                }
-                                className="w-16 text-center text-xs font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-lg py-1 focus:outline-none focus:ring-1 focus:ring-slate-900"
-                              />
-                            </td>
-                            <td className="py-3.5 px-4">
-                              {low ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-bold">
-                                  <span className="w-2 h-2 rounded-full bg-red-600" />
-                                  Low Stock
-                                </span>
-                              ) : (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
-                                  <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                                  OK
-                                </span>
-                              )}
-                            </td>
-                          </tr>
+                              </td>
+                              <td className="py-3.5 px-4">
+                                {low ? (
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-bold">
+                                    <span className="w-2 h-2 rounded-full bg-red-600" />
+                                    Low Stock
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                                    OK
+                                  </span>
+                                )}
+                              </td>
+                            </tr>
+
+                            {isExpanded && (
+                              <tr className="bg-slate-50/90">
+                                <td colSpan={5} className="px-6 py-4">
+                                  <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-xs">
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                                      <span className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">
+                                        {p.name} — Sub-Types & Pack Quantities
+                                      </span>
+                                      <form
+                                        onSubmit={async (e) => {
+                                          e.preventDefault();
+                                          const w = newSubWeight.trim();
+                                          if (!w) return;
+                                          const q = Math.max(0, parseInt(newSubQty || "0", 10));
+                                          const updatedProduct = {
+                                            ...p,
+                                            prices: { ...p.prices, [w]: q },
+                                          };
+                                          const updatedList = products.map((item) =>
+                                            item.id === p.id ? updatedProduct : item
+                                          );
+                                          setProducts(updatedList);
+                                          saveProducts(updatedList);
+                                          await upsertProduct(updatedProduct);
+                                          setNewSubWeight("");
+                                          setNewSubQty("0");
+                                          showToast(`Added ${w} to ${p.name}`);
+                                        }}
+                                        className="flex items-center gap-2"
+                                      >
+                                        <input
+                                          type="text"
+                                          required
+                                          value={newSubWeight}
+                                          onChange={(e) => setNewSubWeight(e.target.value)}
+                                          placeholder="Weight (e.g. 10 Kg)"
+                                          className="w-32 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-slate-900"
+                                        />
+                                        <input
+                                          type="number"
+                                          min={0}
+                                          value={newSubQty}
+                                          onChange={(e) => setNewSubQty(e.target.value)}
+                                          placeholder="Qty"
+                                          className="w-20 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-slate-900"
+                                        />
+                                        <button
+                                          type="submit"
+                                          className="px-3 py-1.5 rounded-lg bg-[#0B132B] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
+                                        >
+                                          + Add Sub-Type
+                                        </button>
+                                      </form>
+                                    </div>
+
+                                    {subTypes.length === 0 ? (
+                                      <p className="text-xs text-slate-400">
+                                        No sub-types yet. Add one above.
+                                      </p>
+                                    ) : (
+                                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                                        {subTypes.map(([weight, qtyVal]) => (
+                                          <div
+                                            key={weight}
+                                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200"
+                                          >
+                                            <span className="text-xs font-extrabold text-slate-800">
+                                              {weight}
+                                            </span>
+                                            <div className="flex items-center gap-1.5">
+                                              <input
+                                                type="number"
+                                                min={0}
+                                                value={qtyVal}
+                                                onChange={async (e) => {
+                                                  const nextVal = Math.max(
+                                                    0,
+                                                    parseInt(e.target.value || "0", 10)
+                                                  );
+                                                  const updatedProduct = {
+                                                    ...p,
+                                                    prices: { ...p.prices, [weight]: nextVal },
+                                                  };
+                                                  const updatedList = products.map((item) =>
+                                                    item.id === p.id ? updatedProduct : item
+                                                  );
+                                                  setProducts(updatedList);
+                                                  saveProducts(updatedList);
+                                                  await upsertProduct(updatedProduct);
+                                                }}
+                                                className="w-16 text-center text-xs font-bold bg-white border border-slate-200 rounded py-1"
+                                              />
+                                              <button
+                                                type="button"
+                                                onClick={async () => {
+                                                  const copy = { ...p.prices };
+                                                  delete copy[weight];
+                                                  const updatedProduct = { ...p, prices: copy };
+                                                  const updatedList = products.map((item) =>
+                                                    item.id === p.id ? updatedProduct : item
+                                                  );
+                                                  setProducts(updatedList);
+                                                  saveProducts(updatedList);
+                                                  await upsertProduct(updatedProduct);
+                                                }}
+                                                className="p-1 text-red-500 hover:bg-red-50 rounded cursor-pointer"
+                                                title="Remove Sub-Type"
+                                              >
+                                                <Trash2 className="w-3.5 h-3.5" />
+                                              </button>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                </td>
+                              </tr>
+                            )}
+                          </React.Fragment>
                         );
                       })}
                     </tbody>
