@@ -679,7 +679,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   type="text"
                   value={dashboardSearch}
                   onChange={(e) => setDashboardSearch(e.target.value)}
-                  placeholder="Search main product, sub-type (e.g. 20 Ltr., 1 Kg), or brand (e.g. Asian Paints, Ankur)..."
+                  placeholder="Search main product, sub-type (e.g. 20 Ltr., 1 Kg), or brand..."
                   className="w-full pl-10 pr-20 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] shadow-xs"
                 />
                 {dashboardSearch.trim() && (
@@ -1121,7 +1121,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                                     <div className="flex items-center gap-1.5">
                                                       <input
                                                         type="text"
-                                                        list={`brands-${metaKey}`}
                                                         value={draft.name}
                                                         onChange={(e) =>
                                                           setBrandDrafts({
@@ -1129,16 +1128,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                                             [metaKey]: { ...draft, name: e.target.value },
                                                           })
                                                         }
-                                                        placeholder="Brand (e.g. Ankur)"
+                                                        placeholder="Brand name"
                                                         className="flex-1 min-w-0 px-2 py-1 rounded border border-slate-200 bg-white text-[11px]"
                                                       />
-                                                      <datalist id={`brands-${metaKey}`}>
-                                                        <option value="Ankur Paints" />
-                                                        <option value="Asian Paints" />
-                                                        <option value="Birla White" />
-                                                        <option value="Berger" />
-                                                        <option value="Nerolac" />
-                                                      </datalist>
                                                       <input
                                                         type="number"
                                                         min={0}
