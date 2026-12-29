@@ -24,6 +24,7 @@ import {
   RefreshCw,
   ChevronDown,
   ChevronRight,
+  Search,
 } from "lucide-react";
 import {
   Product,
