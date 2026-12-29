@@ -13,7 +13,7 @@
   },
   {
     "id": "hammertone-silver-ash",
-    "name": "Silver Ash (Hammertone)",
+    "name": "Hammertone Silver Ash",
     "category": "Industrial Finish",
     "finish": "HAMMERTONE",
     "image": "/branding/bucket_1.png",
@@ -26,8 +26,8 @@
     }
   },
   {
-    "id": "hammertone-all-shades",
-    "name": "All Other Shades (Hammertone)",
+    "id": "hammertone-other-shades",
+    "name": "Hammertone Other Shades",
     "category": "Industrial Finish",
     "finish": "HAMMERTONE",
     "image": "/branding/bucket_2.png",
@@ -40,8 +40,8 @@
     }
   },
   {
-    "id": "stipple-all-shades",
-    "name": "Texture (All Shades)",
+    "id": "stipple-texture",
+    "name": "Stipple Texture",
     "category": "Stipple Finish",
     "finish": "STIPPLE FINISH",
     "image": "/branding/bucket_3.png",
@@ -53,8 +53,8 @@
     }
   },
   {
-    "id": "stipple-wyo",
-    "name": "Texture (White, Yellow, Orange)",
+    "id": "stipple-white",
+    "name": "Stipple White",
     "category": "Stipple Finish",
     "finish": "STIPPLE FINISH",
     "image": "/branding/bucket_4.png",
@@ -66,8 +66,34 @@
     }
   },
   {
-    "id": "glitter-all-shades",
-    "name": "Glitter Finish (All Shades)",
+    "id": "stipple-yellow",
+    "name": "Stipple Yellow",
+    "category": "Stipple Finish",
+    "finish": "STIPPLE FINISH",
+    "image": "/branding/bucket_2.png",
+    "prices": {
+      "20 Ltr.": 5600,
+      "4 Ltr.": 1150,
+      "1 Ltr.": 290,
+      "½ Ltr.": 150
+    }
+  },
+  {
+    "id": "stipple-orange",
+    "name": "Stipple Orange",
+    "category": "Stipple Finish",
+    "finish": "STIPPLE FINISH",
+    "image": "/branding/bucket_4.png",
+    "prices": {
+      "20 Ltr.": 5600,
+      "4 Ltr.": 1150,
+      "1 Ltr.": 290,
+      "½ Ltr.": 150
+    }
+  },
+  {
+    "id": "glitter-finish",
+    "name": "Glitter Finish",
     "category": "Glitter Finish",
     "finish": "GLITTER FINISH",
     "image": "/branding/bucket_5.png",
@@ -90,8 +116,8 @@
     }
   },
   {
-    "id": "thinner-power-062",
-    "name": "Power - 062 Thinner",
+    "id": "power-thinner-062",
+    "name": "Power Thinner 062",
     "category": "Thinner",
     "finish": "THINNER",
     "image": "/branding/bucket_9.png",
@@ -102,8 +128,8 @@
     }
   },
   {
-    "id": "thinner-hero-075",
-    "name": "Hero - 075 Thinner",
+    "id": "hero-thinner-075",
+    "name": "Hero Thinner 075",
     "category": "Thinner",
     "finish": "THINNER",
     "image": "/branding/bucket_9.png",
@@ -114,7 +140,7 @@
     }
   },
   {
-    "id": "thinner-samson",
+    "id": "samson-thinner",
     "name": "Samson Thinner",
     "category": "Thinner",
     "finish": "THINNER",
@@ -150,8 +176,8 @@
     }
   },
   {
-    "id": "stainers-all-shades",
-    "name": "Stainers (All Shades)",
+    "id": "stainer",
+    "name": "Stainer",
     "category": "Stainers",
     "finish": "STAINERS",
     "image": "/branding/bucket_2.png",
@@ -393,7 +419,7 @@
   },
   {
     "id": "nc-red",
-    "name": "Red (NC Finish)",
+    "name": "NC Red",
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_4.png",
@@ -406,7 +432,7 @@
   },
   {
     "id": "nc-yellow",
-    "name": "Yellow (NC Finish)",
+    "name": "NC Yellow",
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_2.png",
@@ -419,7 +445,7 @@
   },
   {
     "id": "nc-green",
-    "name": "Green (NC Finish)",
+    "name": "NC Green",
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_1.png",
@@ -432,7 +458,7 @@
   },
   {
     "id": "nc-blue",
-    "name": "Blue (NC Finish)",
+    "name": "NC Blue",
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_9.png",
@@ -444,7 +470,7 @@
     }
   },
   {
-    "id": "nc-ns-white",
+    "id": "ns-white",
     "name": "N.S. White",
     "category": "NC Finish",
     "finish": "NC FINISH",
@@ -457,7 +483,7 @@
     }
   },
   {
-    "id": "adhesive-sh-pouch",
+    "id": "sh-pouch",
     "name": "S.H. Pouch",
     "category": "Adhesive",
     "finish": "ADHESIVE",
@@ -470,8 +496,8 @@
     }
   },
   {
-    "id": "adhesive-sh",
-    "name": "S.H. Adhesive",
+    "id": "sh-adhesive",
+    "name": "S.H.",
     "category": "Adhesive",
     "finish": "ADHESIVE",
     "image": "/branding/bucket_8.png",
@@ -485,7 +511,7 @@
     }
   },
   {
-    "id": "oxide-red",
+    "id": "red-oxide-colour",
     "name": "Red Oxide Colour",
     "category": "Oxide Colours",
     "finish": "OXIDE",
@@ -497,7 +523,7 @@
     }
   },
   {
-    "id": "oxide-yellow",
+    "id": "yellow-oxide-colour",
     "name": "Yellow Oxide Colour",
     "category": "Oxide Colours",
     "finish": "OXIDE",
@@ -509,7 +535,7 @@
     }
   },
   {
-    "id": "oxide-blue",
+    "id": "blue-oxide-colour",
     "name": "Blue Oxide Colour",
     "category": "Oxide Colours",
     "finish": "OXIDE",
@@ -521,7 +547,7 @@
     }
   },
   {
-    "id": "oxide-green",
+    "id": "green-oxide-colour",
     "name": "Green Oxide Colour",
     "category": "Oxide Colours",
     "finish": "OXIDE",
@@ -533,55 +559,55 @@
     }
   },
   {
-    "id": "pc-matt-black",
-    "name": "Matt Black",
+    "id": "matt-black-powder-coating",
+    "name": "Matt Black Powder Coating",
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_7.png",
     "prices": {}
   },
   {
-    "id": "pc-glossy-black",
-    "name": "Glossy Black",
+    "id": "glossy-black-powder-coating",
+    "name": "Glossy Black Powder Coating",
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_7.png",
     "prices": {}
   },
   {
-    "id": "pc-ivory",
-    "name": "Ivory",
+    "id": "ivory-powder-coating",
+    "name": "Ivory Powder Coating",
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_3.png",
     "prices": {}
   },
   {
-    "id": "pc-bc-brown",
-    "name": "B.C. Brown",
+    "id": "bc-brown-powder-coating",
+    "name": "B.C. Brown Powder Coating",
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_7.png",
     "prices": {}
   },
   {
-    "id": "pc-satin-black-pu",
-    "name": "Satin Black PU",
+    "id": "satin-black-pu-powder-coating",
+    "name": "Satin Black PU Powder Coating",
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_7.png",
     "prices": {}
   },
   {
-    "id": "pc-other-colours",
-    "name": "Other Colours (Powder Coating)",
+    "id": "other-colours-powder-coating",
+    "name": "Other Colours Powder Coating",
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_2.png",
     "prices": {}
   },
   {
-    "id": "other-lakh-dana",
+    "id": "lakh-dana",
     "name": "Lakh Dana",
     "category": "Other Items",
     "finish": "OTHER",
@@ -589,7 +615,7 @@
     "prices": {}
   },
   {
-    "id": "other-chandras",
+    "id": "chandras",
     "name": "Chandras",
     "category": "Other Items",
     "finish": "OTHER",
@@ -597,7 +623,7 @@
     "prices": {}
   },
   {
-    "id": "other-calcium-carbonate",
+    "id": "calcium-carbonate",
     "name": "Calcium Carbonate",
     "category": "Other Items",
     "finish": "OTHER",
@@ -605,7 +631,7 @@
     "prices": {}
   },
   {
-    "id": "other-mto",
+    "id": "mto",
     "name": "M.T.O.",
     "category": "Other Items",
     "finish": "OTHER",
@@ -613,7 +639,7 @@
     "prices": {}
   },
   {
-    "id": "other-spray-colour",
+    "id": "spray-colour",
     "name": "Spray Colour",
     "category": "Other Items",
     "finish": "OTHER",
@@ -621,7 +647,7 @@
     "prices": {}
   },
   {
-    "id": "other-btu",
+    "id": "btu",
     "name": "BTU",
     "category": "Other Items",
     "finish": "OTHER",
