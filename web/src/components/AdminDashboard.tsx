@@ -75,6 +75,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [expandedProductId, setExpandedProductId] = useState<string | null>(null);
   const [newSubWeight, setNewSubWeight] = useState("");
   const [newSubQty, setNewSubQty] = useState("0");
+  const [subMeta, setSubMeta] = useState<
+    Record<
+      string,
+      {
+        min: number;
+        brands: { id: string; name: string; qty: number; min: number }[];
+      }
+    >
+  >({});
+  const [brandDrafts, setBrandDrafts] = useState<
+    Record<string, { name: string; qty: string; min: string }>
+  >({});
   const pullStartYRef = useRef<number | null>(null);
 
   const handleRefresh = async () => {
@@ -117,6 +129,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setGallery(loadGallery());
     setOrders(loadOrders());
     setAdminPhones(loadAdminPhones());
+    try {
+      const rawMeta = localStorage.getItem("ankur_subtype_meta_v1");
+      if (rawMeta) setSubMeta(JSON.parse(rawMeta));
+    } catch {}
     supabase
       .from("team_members")
       .select("id, name, email")
@@ -166,9 +182,44 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     window.speechSynthesis.speak(utterance);
   };
 
+  const saveSubMeta = (
+    next: Record<
+      string,
+      {
+        min: number;
+        brands: { id: string; name: string; qty: number; min: number }[];
+      }
+    >
+  ) => {
+    setSubMeta(next);
+    try {
+      localStorage.setItem("ankur_subtype_meta_v1", JSON.stringify(next));
+    } catch {}
+  };
+
+  const getEffectiveStock = (p: Product) => {
+    const vals = Object.values(p.prices || {});
+    if (vals.length > 0) {
+      return vals.reduce((sum, v) => sum + (Number(v) || 0), 0);
+    }
+    return p.stock ?? 0;
+  };
+
   const getMinStock = (p: Product) =>
     p.minStock ?? Math.ceil((p.maxStock ?? 100) * 0.25);
-  const isLowStock = (p: Product) => (p.stock ?? 0) < getMinStock(p);
+
+  const isLowStock = (p: Product) => {
+    const entries = Object.entries(p.prices || {});
+    if (entries.length > 0) {
+      const anySubLow = entries.some(([w, q]) => {
+        const meta = subMeta[`${p.id}_${w}`];
+        const minVal = meta?.min ?? 25;
+        return (Number(q) || 0) < minVal;
+      });
+      if (anySubLow) return true;
+    }
+    return getEffectiveStock(p) < getMinStock(p);
+  };
 
   const lowStockProducts = products.filter(isLowStock);
   const inStockCount = products.length - lowStockProducts.length;
@@ -672,7 +723,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 <div className="inline-flex items-center gap-1 border border-slate-200 rounded-lg bg-slate-50 px-1.5 py-1">
                                   <button
                                     onClick={() =>
-                                      updateProductStock(p.id, (p.stock ?? 0) - 5)
+                                      updateProductStock(p.id, getEffectiveStock(p) - 5)
                                     }
                                     className="p-1 text-slate-600 hover:text-slate-900 cursor-pointer"
                                     title="Decrease by 5"
@@ -682,18 +733,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   <input
                                     type="number"
                                     min={0}
-                                    value={p.stock ?? 0}
+                                    value={getEffectiveStock(p)}
                                     onChange={(e) =>
                                       updateProductStock(
                                         p.id,
                                         parseInt(e.target.value || "0", 10)
                                       )
                                     }
-                                    className="w-12 text-center text-xs font-extrabold text-slate-900 bg-white border border-slate-200 rounded py-0.5 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                                    className="w-16 text-center text-xs font-extrabold text-slate-900 bg-white border border-slate-200 rounded py-0.5 focus:outline-none focus:ring-1 focus:ring-slate-900"
                                   />
                                   <button
                                     onClick={() =>
-                                      updateProductStock(p.id, (p.stock ?? 0) + 5)
+                                      updateProductStock(p.id, getEffectiveStock(p) + 5)
                                     }
                                     className="p-1 text-slate-600 hover:text-slate-900 cursor-pointer"
                                     title="Increase by 5"
@@ -791,59 +842,224 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                         No sub-types yet. Add one above.
                                       </p>
                                     ) : (
-                                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                                        {subTypes.map(([weight, qtyVal]) => (
-                                          <div
-                                            key={weight}
-                                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200"
-                                          >
-                                            <span className="text-xs font-extrabold text-slate-800">
-                                              {weight}
-                                            </span>
-                                            <div className="flex items-center gap-1.5">
-                                              <input
-                                                type="number"
-                                                min={0}
-                                                value={qtyVal}
-                                                onChange={async (e) => {
-                                                  const nextVal = Math.max(
-                                                    0,
-                                                    parseInt(e.target.value || "0", 10)
+                                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                        {subTypes.map(([weight, qtyVal]) => {
+                                          const metaKey = `${p.id}_${weight}`;
+                                          const meta = subMeta[metaKey] || { min: 25, brands: [] };
+                                          const isSubLow = (Number(qtyVal) || 0) < meta.min;
+                                          const draft = brandDrafts[metaKey] || {
+                                            name: "",
+                                            qty: "0",
+                                            min: "25",
+                                          };
+
+                                          return (
+                                            <div
+                                              key={weight}
+                                              className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5"
+                                            >
+                                              <div className="flex items-center justify-between gap-2">
+                                                <div className="flex items-center gap-2">
+                                                  <span className="text-xs font-extrabold text-slate-900">
+                                                    {weight}
+                                                  </span>
+                                                  <span
+                                                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                                      isSubLow
+                                                        ? "bg-red-100 text-red-700"
+                                                        : "bg-emerald-100 text-emerald-700"
+                                                    }`}
+                                                  >
+                                                    {isSubLow ? "Low" : "OK"}
+                                                  </span>
+                                                </div>
+
+                                                <div className="flex items-center gap-1.5">
+                                                  <span className="text-[10px] text-slate-500 font-bold">Qty</span>
+                                                  <input
+                                                    type="number"
+                                                    min={0}
+                                                    value={qtyVal}
+                                                    onChange={async (e) => {
+                                                      const nextVal = Math.max(
+                                                        0,
+                                                        parseInt(e.target.value || "0", 10)
+                                                      );
+                                                      const updatedProduct = {
+                                                        ...p,
+                                                        prices: { ...p.prices, [weight]: nextVal },
+                                                      };
+                                                      const updatedList = products.map((item) =>
+                                                        item.id === p.id ? updatedProduct : item
+                                                      );
+                                                      setProducts(updatedList);
+                                                      saveProducts(updatedList);
+                                                      await upsertProduct(updatedProduct);
+                                                    }}
+                                                    className="w-14 text-center text-xs font-bold bg-white border border-slate-200 rounded py-1"
+                                                  />
+                                                  <span className="text-[10px] text-slate-500 font-bold">Min</span>
+                                                  <input
+                                                    type="number"
+                                                    min={0}
+                                                    value={meta.min}
+                                                    onChange={(e) => {
+                                                      const nextMin = Math.max(
+                                                        0,
+                                                        parseInt(e.target.value || "0", 10)
+                                                      );
+                                                      saveSubMeta({
+                                                        ...subMeta,
+                                                        [metaKey]: { ...meta, min: nextMin },
+                                                      });
+                                                    }}
+                                                    className="w-12 text-center text-xs font-bold bg-white border border-slate-200 rounded py-1"
+                                                  />
+                                                  <button
+                                                    type="button"
+                                                    onClick={async () => {
+                                                      const copy = { ...p.prices };
+                                                      delete copy[weight];
+                                                      const updatedProduct = { ...p, prices: copy };
+                                                      const updatedList = products.map((item) =>
+                                                        item.id === p.id ? updatedProduct : item
+                                                      );
+                                                      setProducts(updatedList);
+                                                      saveProducts(updatedList);
+                                                      await upsertProduct(updatedProduct);
+                                                    }}
+                                                    className="p-1 text-red-500 hover:bg-red-50 rounded cursor-pointer"
+                                                    title="Remove Sub-Type"
+                                                  >
+                                                    <Trash2 className="w-3.5 h-3.5" />
+                                                  </button>
+                                                </div>
+                                              </div>
+
+                                              {/* Brands List & Add Brand */}
+                                              <div className="pt-2 border-t border-slate-200/70 space-y-1.5">
+                                                {meta.brands.map((b) => {
+                                                  const bLow = b.qty < b.min;
+                                                  return (
+                                                    <div
+                                                      key={b.id}
+                                                      className="flex items-center justify-between gap-2 text-[11px] bg-white px-2.5 py-1.5 rounded-lg border border-slate-200"
+                                                    >
+                                                      <span className="font-bold text-slate-800 truncate">
+                                                        {b.name}
+                                                      </span>
+                                                      <div className="flex items-center gap-1.5 shrink-0">
+                                                        <span className="text-slate-500">Qty: {b.qty}</span>
+                                                        <span className="text-slate-400">| Min: {b.min}</span>
+                                                        <span
+                                                          className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                                                            bLow
+                                                              ? "bg-red-100 text-red-700"
+                                                              : "bg-emerald-100 text-emerald-700"
+                                                          }`}
+                                                        >
+                                                          {bLow ? "Low" : "OK"}
+                                                        </span>
+                                                        <button
+                                                          type="button"
+                                                          onClick={() => {
+                                                            saveSubMeta({
+                                                              ...subMeta,
+                                                              [metaKey]: {
+                                                                ...meta,
+                                                                brands: meta.brands.filter(
+                                                                  (x) => x.id !== b.id
+                                                                ),
+                                                              },
+                                                            });
+                                                          }}
+                                                          className="text-red-500 hover:text-red-700 font-bold cursor-pointer"
+                                                        >
+                                                          ×
+                                                        </button>
+                                                      </div>
+                                                    </div>
                                                   );
-                                                  const updatedProduct = {
-                                                    ...p,
-                                                    prices: { ...p.prices, [weight]: nextVal },
-                                                  };
-                                                  const updatedList = products.map((item) =>
-                                                    item.id === p.id ? updatedProduct : item
-                                                  );
-                                                  setProducts(updatedList);
-                                                  saveProducts(updatedList);
-                                                  await upsertProduct(updatedProduct);
-                                                }}
-                                                className="w-16 text-center text-xs font-bold bg-white border border-slate-200 rounded py-1"
-                                              />
-                                              <button
-                                                type="button"
-                                                onClick={async () => {
-                                                  const copy = { ...p.prices };
-                                                  delete copy[weight];
-                                                  const updatedProduct = { ...p, prices: copy };
-                                                  const updatedList = products.map((item) =>
-                                                    item.id === p.id ? updatedProduct : item
-                                                  );
-                                                  setProducts(updatedList);
-                                                  saveProducts(updatedList);
-                                                  await upsertProduct(updatedProduct);
-                                                }}
-                                                className="p-1 text-red-500 hover:bg-red-50 rounded cursor-pointer"
-                                                title="Remove Sub-Type"
-                                              >
-                                                <Trash2 className="w-3.5 h-3.5" />
-                                              </button>
+                                                })}
+
+                                                <div className="flex items-center gap-1.5">
+                                                  <input
+                                                    type="text"
+                                                    list={`brands-${metaKey}`}
+                                                    value={draft.name}
+                                                    onChange={(e) =>
+                                                      setBrandDrafts({
+                                                        ...brandDrafts,
+                                                        [metaKey]: { ...draft, name: e.target.value },
+                                                      })
+                                                    }
+                                                    placeholder="Brand (e.g. Ankur)"
+                                                    className="flex-1 min-w-0 px-2 py-1 rounded border border-slate-200 bg-white text-[11px]"
+                                                  />
+                                                  <datalist id={`brands-${metaKey}`}>
+                                                    <option value="Ankur Paints" />
+                                                    <option value="Asian Paints" />
+                                                    <option value="Birla White" />
+                                                    <option value="Berger" />
+                                                    <option value="Nerolac" />
+                                                  </datalist>
+                                                  <input
+                                                    type="number"
+                                                    min={0}
+                                                    value={draft.qty}
+                                                    onChange={(e) =>
+                                                      setBrandDrafts({
+                                                        ...brandDrafts,
+                                                        [metaKey]: { ...draft, qty: e.target.value },
+                                                      })
+                                                    }
+                                                    placeholder="Qty"
+                                                    className="w-12 px-1.5 py-1 rounded border border-slate-200 bg-white text-[11px] text-center"
+                                                  />
+                                                  <input
+                                                    type="number"
+                                                    min={0}
+                                                    value={draft.min}
+                                                    onChange={(e) =>
+                                                      setBrandDrafts({
+                                                        ...brandDrafts,
+                                                        [metaKey]: { ...draft, min: e.target.value },
+                                                      })
+                                                    }
+                                                    placeholder="Min"
+                                                    className="w-12 px-1.5 py-1 rounded border border-slate-200 bg-white text-[11px] text-center"
+                                                  />
+                                                  <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                      if (!draft.name.trim()) return;
+                                                      const nextBrand = {
+                                                        id: `br-${Date.now()}`,
+                                                        name: draft.name.trim(),
+                                                        qty: Math.max(0, parseInt(draft.qty || "0", 10)),
+                                                        min: Math.max(0, parseInt(draft.min || "25", 10)),
+                                                      };
+                                                      saveSubMeta({
+                                                        ...subMeta,
+                                                        [metaKey]: {
+                                                          ...meta,
+                                                          brands: [...meta.brands, nextBrand],
+                                                        },
+                                                      });
+                                                      setBrandDrafts({
+                                                        ...brandDrafts,
+                                                        [metaKey]: { name: "", qty: "0", min: "25" },
+                                                      });
+                                                    }}
+                                                    className="px-2 py-1 rounded bg-[#0B132B] text-white text-[10px] font-bold cursor-pointer shrink-0"
+                                                  >
+                                                    + Brand
+                                                  </button>
+                                                </div>
+                                              </div>
                                             </div>
-                                          </div>
-                                        ))}
+                                          );
+                                        })}
                                       </div>
                                     )}
                                   </div>
@@ -865,9 +1081,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-xl font-extrabold text-slate-900">
-                    Product Prices & Photos
-                  </h2>
+                  <div className="flex items-center gap-2.5">
+                    <h2 className="text-xl font-extrabold text-slate-900">
+                      Product Prices & Photos
+                    </h2>
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#004B87] border border-blue-100 text-xs font-extrabold">
+                      Total: {products.length}
+                    </span>
+                  </div>
                   <p className="text-xs text-slate-500">
                     Add products, edit liter sizes, or upload photos. Updates
                     reflect in User Catalog immediately.
