@@ -531,5 +531,101 @@
       "1 Kg": 50,
       "½ Kg": 27
     }
+  },
+  {
+    "id": "pc-matt-black",
+    "name": "Matt Black",
+    "category": "Powder Coating",
+    "finish": "POWDER COATING",
+    "image": "/branding/bucket_7.png",
+    "prices": {}
+  },
+  {
+    "id": "pc-glossy-black",
+    "name": "Glossy Black",
+    "category": "Powder Coating",
+    "finish": "POWDER COATING",
+    "image": "/branding/bucket_7.png",
+    "prices": {}
+  },
+  {
+    "id": "pc-ivory",
+    "name": "Ivory",
+    "category": "Powder Coating",
+    "finish": "POWDER COATING",
+    "image": "/branding/bucket_3.png",
+    "prices": {}
+  },
+  {
+    "id": "pc-bc-brown",
+    "name": "B.C. Brown",
+    "category": "Powder Coating",
+    "finish": "POWDER COATING",
+    "image": "/branding/bucket_7.png",
+    "prices": {}
+  },
+  {
+    "id": "pc-satin-black-pu",
+    "name": "Satin Black PU",
+    "category": "Powder Coating",
+    "finish": "POWDER COATING",
+    "image": "/branding/bucket_7.png",
+    "prices": {}
+  },
+  {
+    "id": "pc-other-colours",
+    "name": "Other Colours (Powder Coating)",
+    "category": "Powder Coating",
+    "finish": "POWDER COATING",
+    "image": "/branding/bucket_2.png",
+    "prices": {}
+  },
+  {
+    "id": "other-lakh-dana",
+    "name": "Lakh Dana",
+    "category": "Other Items",
+    "finish": "OTHER",
+    "image": "/branding/bucket_8.png",
+    "prices": {}
+  },
+  {
+    "id": "other-chandras",
+    "name": "Chandras",
+    "category": "Other Items",
+    "finish": "OTHER",
+    "image": "/branding/bucket_8.png",
+    "prices": {}
+  },
+  {
+    "id": "other-calcium-carbonate",
+    "name": "Calcium Carbonate",
+    "category": "Other Items",
+    "finish": "OTHER",
+    "image": "/branding/bucket_8.png",
+    "prices": {}
+  },
+  {
+    "id": "other-mto",
+    "name": "M.T.O.",
+    "category": "Other Items",
+    "finish": "OTHER",
+    "image": "/branding/bucket_9.png",
+    "prices": {}
+  },
+  {
+    "id": "other-spray-colour",
+    "name": "Spray Colour",
+    "category": "Other Items",
+    "finish": "OTHER",
+    "image": "/branding/bucket_4.png",
+    "prices": {}
+  },
+  {
+    "id": "other-btu",
+    "name": "BTU",
+    "category": "Other Items",
+    "finish": "OTHER",
+    "image": "/branding/bucket_9.png",
+    "prices": {}
   }
 ]
