@@ -5,38 +5,48 @@
     "category": "Wall Putty",
     "finish": "WALL PUTTY",
     "image": "/branding/bucket_8.png",
+    "stock": 660,
+    "maxStock": 660,
+    "minStock": 25,
     "prices": {
-      "20 Kg": 660,
-      "5 Kg": 340,
-      "1 Kg": 105
+      "40 Kg": 0,
+      "20 Kg": 0,
+      "5 Kg": 0,
+      "1 Kg": 0
     }
   },
   {
     "id": "hammertone-silver-ash",
     "name": "Hammertone Silver Ash",
     "category": "Industrial Finish",
-    "finish": "HAMMERTONE",
+    "finish": "INDUSTRIAL FINISH",
     "image": "/branding/bucket_1.png",
+    "stock": 5400,
+    "maxStock": 5400,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5400,
-      "4 Ltr.": 1110,
-      "1 Ltr.": 280,
-      "½ Ltr.": 145,
-      "200 ml": 72
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0,
+      "200 ml": 0
     }
   },
   {
     "id": "hammertone-other-shades",
     "name": "Hammertone Other Shades",
     "category": "Industrial Finish",
-    "finish": "HAMMERTONE",
+    "finish": "INDUSTRIAL FINISH",
     "image": "/branding/bucket_2.png",
+    "stock": 5600,
+    "maxStock": 5600,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5600,
-      "4 Ltr.": 1150,
-      "1 Ltr.": 290,
-      "½ Ltr.": 150,
-      "200 ml": 75
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0,
+      "200 ml": 0
     }
   },
   {
@@ -45,11 +55,14 @@
     "category": "Stipple Finish",
     "finish": "STIPPLE FINISH",
     "image": "/branding/bucket_3.png",
+    "stock": 5200,
+    "maxStock": 5200,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5200,
-      "4 Ltr.": 1070,
-      "1 Ltr.": 270,
-      "½ Ltr.": 140
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -58,11 +71,14 @@
     "category": "Stipple Finish",
     "finish": "STIPPLE FINISH",
     "image": "/branding/bucket_4.png",
+    "stock": 5600,
+    "maxStock": 5600,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5600,
-      "4 Ltr.": 1150,
-      "1 Ltr.": 290,
-      "½ Ltr.": 150
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -71,11 +87,14 @@
     "category": "Stipple Finish",
     "finish": "STIPPLE FINISH",
     "image": "/branding/bucket_2.png",
+    "stock": 5600,
+    "maxStock": 5600,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5600,
-      "4 Ltr.": 1150,
-      "1 Ltr.": 290,
-      "½ Ltr.": 150
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -83,12 +102,15 @@
     "name": "Stipple Orange",
     "category": "Stipple Finish",
     "finish": "STIPPLE FINISH",
-    "image": "/branding/bucket_4.png",
+    "image": "/branding/bucket_5.png",
+    "stock": 5600,
+    "maxStock": 5600,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5600,
-      "4 Ltr.": 1150,
-      "1 Ltr.": 290,
-      "½ Ltr.": 150
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -97,10 +119,14 @@
     "category": "Glitter Finish",
     "finish": "GLITTER FINISH",
     "image": "/branding/bucket_5.png",
+    "stock": 1270,
+    "maxStock": 1270,
+    "minStock": 25,
     "prices": {
-      "4 Ltr.": 1270,
-      "1 Ltr.": 320,
-      "½ Ltr.": 165
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -109,10 +135,13 @@
     "category": "Filler",
     "finish": "FILLER",
     "image": "/branding/bucket_7.png",
+    "stock": 3200,
+    "maxStock": 3200,
+    "minStock": 25,
     "prices": {
-      "30 Kg": 3200,
-      "6 Kg": 680,
-      "1.5 Kg": 170
+      "30 Kg": 0,
+      "6 Kg": 0,
+      "1.5 Kg": 0
     }
   },
   {
@@ -121,10 +150,13 @@
     "category": "Thinner",
     "finish": "THINNER",
     "image": "/branding/bucket_9.png",
+    "stock": 1700,
+    "maxStock": 1700,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 1700,
-      "5 Ltr.": 465,
-      "1 Ltr.": 95
+      "20 Ltr.": 0,
+      "5 Ltr.": 0,
+      "1 Ltr.": 0
     }
   },
   {
@@ -133,10 +165,13 @@
     "category": "Thinner",
     "finish": "THINNER",
     "image": "/branding/bucket_9.png",
+    "stock": 1900,
+    "maxStock": 1900,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 1900,
-      "5 Ltr.": 515,
-      "1 Ltr.": 105
+      "20 Ltr.": 0,
+      "5 Ltr.": 0,
+      "1 Ltr.": 0
     }
   },
   {
@@ -145,34 +180,43 @@
     "category": "Thinner",
     "finish": "THINNER",
     "image": "/branding/bucket_9.png",
+    "stock": 2500,
+    "maxStock": 2500,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 2500,
-      "5 Ltr.": 665,
-      "1 Ltr.": 135
+      "20 Ltr.": 0,
+      "5 Ltr.": 0,
+      "1 Ltr.": 0
     }
   },
   {
     "id": "melamine-glossy",
     "name": "Melamine Glossy",
     "category": "Melamine",
-    "finish": "GLOSSY",
+    "finish": "MELAMINE",
     "image": "/branding/bucket_6.png",
+    "stock": 5500,
+    "maxStock": 5500,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5500,
-      "4 Ltr.": 1170,
-      "1 Ltr.": 295
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0
     }
   },
   {
     "id": "melamine-matt",
     "name": "Melamine Matt",
     "category": "Melamine",
-    "finish": "MATT",
+    "finish": "MELAMINE",
     "image": "/branding/bucket_6.png",
+    "stock": 6000,
+    "maxStock": 6000,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 6000,
-      "4 Ltr.": 1270,
-      "1 Ltr.": 320
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0
     }
   },
   {
@@ -181,20 +225,26 @@
     "category": "Stainers",
     "finish": "STAINERS",
     "image": "/branding/bucket_2.png",
+    "stock": 75,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {
-      "200 ml": 75,
-      "100 ml": 40,
-      "50 ml": 22
+      "200 ml": 0,
+      "100 ml": 0,
+      "50 ml": 0
     }
   },
   {
     "id": "paint-remover",
     "name": "Paint Remover",
     "category": "Paint Remover",
-    "finish": "REMOVER",
+    "finish": "PAINT REMOVER",
     "image": "/branding/bucket_3.png",
+    "stock": 210,
+    "maxStock": 210,
+    "minStock": 25,
     "prices": {
-      "1 Ltr.": 210
+      "1 Ltr.": 0
     }
   },
   {
@@ -203,10 +253,13 @@
     "category": "NC Putty",
     "finish": "NC PUTTY",
     "image": "/branding/bucket_8.png",
+    "stock": 790,
+    "maxStock": 790,
+    "minStock": 25,
     "prices": {
-      "5 Kg": 790,
-      "1 Kg": 160,
-      "½ Kg": 85
+      "5 Kg": 0,
+      "1 Kg": 0,
+      "½ Kg": 0
     }
   },
   {
@@ -215,11 +268,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_1.png",
+    "stock": 5100,
+    "maxStock": 5100,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5100,
-      "4 Ltr.": 1050,
-      "1 Ltr.": 265,
-      "½ Ltr.": 138
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -228,11 +284,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_1.png",
+    "stock": 5600,
+    "maxStock": 5600,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5600,
-      "4 Ltr.": 1150,
-      "1 Ltr.": 290,
-      "½ Ltr.": 151
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -241,11 +300,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_1.png",
+    "stock": 5200,
+    "maxStock": 5200,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5200,
-      "4 Ltr.": 1074,
-      "1 Ltr.": 271,
-      "½ Ltr.": 143
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -254,11 +316,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_2.png",
+    "stock": 6000,
+    "maxStock": 6000,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 6000,
-      "4 Ltr.": 1230,
-      "1 Ltr.": 310,
-      "½ Ltr.": 160
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -267,11 +332,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_3.png",
+    "stock": 6000,
+    "maxStock": 6000,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 6000,
-      "4 Ltr.": 1230,
-      "1 Ltr.": 310,
-      "½ Ltr.": 160
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -280,11 +348,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_4.png",
+    "stock": 6400,
+    "maxStock": 6400,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 6400,
-      "4 Ltr.": 1310,
-      "1 Ltr.": 330,
-      "½ Ltr.": 170
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -293,11 +364,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_5.png",
+    "stock": 7600,
+    "maxStock": 7600,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 7600,
-      "4 Ltr.": 1550,
-      "1 Ltr.": 390,
-      "½ Ltr.": 200
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -306,11 +380,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_5.png",
+    "stock": 7600,
+    "maxStock": 7600,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 7600,
-      "4 Ltr.": 1550,
-      "1 Ltr.": 390,
-      "½ Ltr.": 200
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -319,11 +396,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_6.png",
+    "stock": 5200,
+    "maxStock": 5200,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5200,
-      "4 Ltr.": 1074,
-      "1 Ltr.": 271,
-      "½ Ltr.": 143
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -332,11 +412,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_6.png",
+    "stock": 5600,
+    "maxStock": 5600,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5600,
-      "4 Ltr.": 1150,
-      "1 Ltr.": 290,
-      "½ Ltr.": 150
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -345,11 +428,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_6.png",
+    "stock": 5400,
+    "maxStock": 5400,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5400,
-      "4 Ltr.": 1110,
-      "1 Ltr.": 280,
-      "½ Ltr.": 145
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -358,11 +444,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_7.png",
+    "stock": 5500,
+    "maxStock": 5500,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5500,
-      "4 Ltr.": 1130,
-      "1 Ltr.": 285,
-      "½ Ltr.": 148
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -371,11 +460,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_7.png",
+    "stock": 5500,
+    "maxStock": 5500,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5500,
-      "4 Ltr.": 1130,
-      "1 Ltr.": 285,
-      "½ Ltr.": 148
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -384,11 +476,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_7.png",
+    "stock": 5500,
+    "maxStock": 5500,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5500,
-      "4 Ltr.": 1130,
-      "1 Ltr.": 285,
-      "½ Ltr.": 148
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -397,11 +492,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_8.png",
+    "stock": 5500,
+    "maxStock": 5500,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5500,
-      "4 Ltr.": 1130,
-      "1 Ltr.": 285,
-      "½ Ltr.": 148
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -410,11 +508,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_8.png",
+    "stock": 5800,
+    "maxStock": 5800,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5800,
-      "4 Ltr.": 1190,
-      "1 Ltr.": 300,
-      "½ Ltr.": 155
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -423,11 +524,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_4.png",
+    "stock": 5800,
+    "maxStock": 5800,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5800,
-      "4 Ltr.": 1190,
-      "1 Ltr.": 300,
-      "½ Ltr.": 155
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -436,11 +540,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_2.png",
+    "stock": 5800,
+    "maxStock": 5800,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5800,
-      "4 Ltr.": 1190,
-      "1 Ltr.": 300,
-      "½ Ltr.": 155
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -449,11 +556,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_1.png",
+    "stock": 5800,
+    "maxStock": 5800,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5800,
-      "4 Ltr.": 1190,
-      "1 Ltr.": 300,
-      "½ Ltr.": 155
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -462,11 +572,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_9.png",
+    "stock": 5800,
+    "maxStock": 5800,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 5800,
-      "4 Ltr.": 1190,
-      "1 Ltr.": 300,
-      "½ Ltr.": 155
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -475,11 +588,14 @@
     "category": "NC Finish",
     "finish": "NC FINISH",
     "image": "/branding/bucket_3.png",
+    "stock": 6300,
+    "maxStock": 6300,
+    "minStock": 25,
     "prices": {
-      "20 Ltr.": 6300,
-      "4 Ltr.": 1290,
-      "1 Ltr.": 325,
-      "½ Ltr.": 168
+      "20 Ltr.": 0,
+      "4 Ltr.": 0,
+      "1 Ltr.": 0,
+      "½ Ltr.": 0
     }
   },
   {
@@ -488,74 +604,94 @@
     "category": "Adhesive",
     "finish": "ADHESIVE",
     "image": "/branding/bucket_8.png",
+    "stock": 68,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {
-      "1 Kg": 68,
-      "½ Kg": 35,
-      "250 gm": 19,
-      "125 gm": 11.5
+      "5 Kg": 0,
+      "1 Kg": 0,
+      "½ Kg": 0,
+      "250 gm": 0,
+      "125 gm": 0,
+      "50 gm": 0
     }
   },
   {
-    "id": "sh-adhesive",
+    "id": "sh",
     "name": "S.H.",
     "category": "Adhesive",
     "finish": "ADHESIVE",
     "image": "/branding/bucket_8.png",
+    "stock": 330,
+    "maxStock": 330,
+    "minStock": 25,
     "prices": {
-      "5 Kg": 330,
-      "1 Kg": 68,
-      "½ Kg": 35,
-      "250 gm": 19,
-      "125 gm": 11.5,
-      "50 gm": 8.5
+      "5 Kg": 0,
+      "1 Kg": 0,
+      "½ Kg": 0,
+      "250 gm": 0,
+      "125 gm": 0,
+      "50 gm": 0
     }
   },
   {
     "id": "red-oxide-colour",
     "name": "Red Oxide Colour",
     "category": "Oxide Colours",
-    "finish": "OXIDE",
+    "finish": "OXIDE COLOURS",
     "image": "/branding/bucket_4.png",
+    "stock": 1150,
+    "maxStock": 1150,
+    "minStock": 25,
     "prices": {
-      "25 Kg": 1150,
-      "1 Kg": 52,
-      "½ Kg": 28
+      "25 Kg": 0,
+      "1 Kg": 0,
+      "½ Kg": 0
     }
   },
   {
     "id": "yellow-oxide-colour",
     "name": "Yellow Oxide Colour",
     "category": "Oxide Colours",
-    "finish": "OXIDE",
+    "finish": "OXIDE COLOURS",
     "image": "/branding/bucket_2.png",
+    "stock": 1110,
+    "maxStock": 1110,
+    "minStock": 25,
     "prices": {
-      "25 Kg": 1110,
-      "1 Kg": 52,
-      "½ Kg": 28
+      "25 Kg": 0,
+      "1 Kg": 0,
+      "½ Kg": 0
     }
   },
   {
     "id": "blue-oxide-colour",
     "name": "Blue Oxide Colour",
     "category": "Oxide Colours",
-    "finish": "OXIDE",
+    "finish": "OXIDE COLOURS",
     "image": "/branding/bucket_9.png",
+    "stock": 800,
+    "maxStock": 800,
+    "minStock": 25,
     "prices": {
-      "25 Kg": 800,
-      "1 Kg": 50,
-      "½ Kg": 27
+      "25 Kg": 0,
+      "1 Kg": 0,
+      "½ Kg": 0
     }
   },
   {
     "id": "green-oxide-colour",
     "name": "Green Oxide Colour",
     "category": "Oxide Colours",
-    "finish": "OXIDE",
+    "finish": "OXIDE COLOURS",
     "image": "/branding/bucket_1.png",
+    "stock": 800,
+    "maxStock": 800,
+    "minStock": 25,
     "prices": {
-      "25 Kg": 800,
-      "1 Kg": 50,
-      "½ Kg": 27
+      "25 Kg": 0,
+      "1 Kg": 0,
+      "½ Kg": 0
     }
   },
   {
@@ -564,6 +700,9 @@
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_7.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
@@ -572,6 +711,9 @@
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_7.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
@@ -580,6 +722,9 @@
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_3.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
@@ -588,6 +733,9 @@
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_7.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
@@ -596,6 +744,9 @@
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_7.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
@@ -604,54 +755,75 @@
     "category": "Powder Coating",
     "finish": "POWDER COATING",
     "image": "/branding/bucket_2.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
     "id": "lakh-dana",
     "name": "Lakh Dana",
     "category": "Other Items",
-    "finish": "OTHER",
+    "finish": "OTHER ITEMS",
     "image": "/branding/bucket_8.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
     "id": "chandras",
     "name": "Chandras",
     "category": "Other Items",
-    "finish": "OTHER",
+    "finish": "OTHER ITEMS",
     "image": "/branding/bucket_8.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
     "id": "calcium-carbonate",
     "name": "Calcium Carbonate",
     "category": "Other Items",
-    "finish": "OTHER",
+    "finish": "OTHER ITEMS",
     "image": "/branding/bucket_8.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
     "id": "mto",
     "name": "M.T.O.",
     "category": "Other Items",
-    "finish": "OTHER",
+    "finish": "OTHER ITEMS",
     "image": "/branding/bucket_9.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
     "id": "spray-colour",
     "name": "Spray Colour",
     "category": "Other Items",
-    "finish": "OTHER",
+    "finish": "OTHER ITEMS",
     "image": "/branding/bucket_4.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   },
   {
     "id": "btu",
     "name": "BTU",
     "category": "Other Items",
-    "finish": "OTHER",
+    "finish": "OTHER ITEMS",
     "image": "/branding/bucket_9.png",
+    "stock": 0,
+    "maxStock": 100,
+    "minStock": 25,
     "prices": {}
   }
 ]
