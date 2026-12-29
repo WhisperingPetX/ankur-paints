@@ -21,6 +21,7 @@ import {
   Plus,
   Minus,
   LogOut,
+  RefreshCw,
 } from "lucide-react";
 import {
   Product,
@@ -68,6 +69,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     { id: string; text: string; actor?: string; time: string }[]
   >([]);
   const [savedMsg, setSavedMsg] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+  const pullStartYRef = useRef<number | null>(null);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    try {
+      const loaded = await fetchProducts();
+      if (loaded.length > 0) setProducts(loaded);
+      setGallery(loadGallery());
+      setOrders(loadOrders());
+    } finally {
+      setTimeout(() => setRefreshing(false), 400);
+    }
+  };
 
   // Add New Product state
   const [showAddProduct, setShowAddProduct] = useState(false);
@@ -387,7 +402,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col md:flex-row">
+    <div
+      className="min-h-screen bg-slate-50 text-slate-900 flex flex-col md:flex-row"
+      onTouchStart={(e) => {
+        if (window.scrollY === 0) pullStartYRef.current = e.touches[0].clientY;
+      }}
+      onTouchEnd={(e) => {
+        if (pullStartYRef.current !== null && window.scrollY === 0) {
+          const diff = e.changedTouches[0].clientY - pullStartYRef.current;
+          if (diff > 80) handleRefresh();
+        }
+        pullStartYRef.current = null;
+      }}
+    >
       {/* Left Sidebar */}
       <aside className="w-full md:w-64 bg-[#0B132B] text-white flex flex-col justify-between shrink-0">
         <div>
@@ -465,6 +492,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
+            <button
+              onClick={handleRefresh}
+              className="p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
+              title="Refresh Data"
+            >
+              <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} />
+            </button>
             <button
               onClick={() =>
                 setActiveTab(pendingOrdersCount > 0 ? "orders" : "dashboard")
