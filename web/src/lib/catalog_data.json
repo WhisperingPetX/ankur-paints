@@ -1,0 +1,535 @@
+[
+  {
+    "id": "wall-putty",
+    "name": "Wall Putty",
+    "category": "Wall Putty",
+    "finish": "WALL PUTTY",
+    "image": "/branding/bucket_8.png",
+    "prices": {
+      "20 Kg": 660,
+      "5 Kg": 340,
+      "1 Kg": 105
+    }
+  },
+  {
+    "id": "hammertone-silver-ash",
+    "name": "Silver Ash (Hammertone)",
+    "category": "Industrial Finish",
+    "finish": "HAMMERTONE",
+    "image": "/branding/bucket_1.png",
+    "prices": {
+      "20 Ltr.": 5400,
+      "4 Ltr.": 1110,
+      "1 Ltr.": 280,
+      "½ Ltr.": 145,
+      "200 ml": 72
+    }
+  },
+  {
+    "id": "hammertone-all-shades",
+    "name": "All Other Shades (Hammertone)",
+    "category": "Industrial Finish",
+    "finish": "HAMMERTONE",
+    "image": "/branding/bucket_2.png",
+    "prices": {
+      "20 Ltr.": 5600,
+      "4 Ltr.": 1150,
+      "1 Ltr.": 290,
+      "½ Ltr.": 150,
+      "200 ml": 75
+    }
+  },
+  {
+    "id": "stipple-all-shades",
+    "name": "Texture (All Shades)",
+    "category": "Stipple Finish",
+    "finish": "STIPPLE FINISH",
+    "image": "/branding/bucket_3.png",
+    "prices": {
+      "20 Ltr.": 5200,
+      "4 Ltr.": 1070,
+      "1 Ltr.": 270,
+      "½ Ltr.": 140
+    }
+  },
+  {
+    "id": "stipple-wyo",
+    "name": "Texture (White, Yellow, Orange)",
+    "category": "Stipple Finish",
+    "finish": "STIPPLE FINISH",
+    "image": "/branding/bucket_4.png",
+    "prices": {
+      "20 Ltr.": 5600,
+      "4 Ltr.": 1150,
+      "1 Ltr.": 290,
+      "½ Ltr.": 150
+    }
+  },
+  {
+    "id": "glitter-all-shades",
+    "name": "Glitter Finish (All Shades)",
+    "category": "Glitter Finish",
+    "finish": "GLITTER FINISH",
+    "image": "/branding/bucket_5.png",
+    "prices": {
+      "4 Ltr.": 1270,
+      "1 Ltr.": 320,
+      "½ Ltr.": 165
+    }
+  },
+  {
+    "id": "grey-knifing-filler",
+    "name": "Grey Knifing Filler",
+    "category": "Filler",
+    "finish": "FILLER",
+    "image": "/branding/bucket_7.png",
+    "prices": {
+      "30 Kg": 3200,
+      "6 Kg": 680,
+      "1.5 Kg": 170
+    }
+  },
+  {
+    "id": "thinner-power-062",
+    "name": "Power - 062 Thinner",
+    "category": "Thinner",
+    "finish": "THINNER",
+    "image": "/branding/bucket_9.png",
+    "prices": {
+      "20 Ltr.": 1700,
+      "5 Ltr.": 465,
+      "1 Ltr.": 95
+    }
+  },
+  {
+    "id": "thinner-hero-075",
+    "name": "Hero - 075 Thinner",
+    "category": "Thinner",
+    "finish": "THINNER",
+    "image": "/branding/bucket_9.png",
+    "prices": {
+      "20 Ltr.": 1900,
+      "5 Ltr.": 515,
+      "1 Ltr.": 105
+    }
+  },
+  {
+    "id": "thinner-samson",
+    "name": "Samson Thinner",
+    "category": "Thinner",
+    "finish": "THINNER",
+    "image": "/branding/bucket_9.png",
+    "prices": {
+      "20 Ltr.": 2500,
+      "5 Ltr.": 665,
+      "1 Ltr.": 135
+    }
+  },
+  {
+    "id": "melamine-glossy",
+    "name": "Melamine Glossy",
+    "category": "Melamine",
+    "finish": "GLOSSY",
+    "image": "/branding/bucket_6.png",
+    "prices": {
+      "20 Ltr.": 5500,
+      "4 Ltr.": 1170,
+      "1 Ltr.": 295
+    }
+  },
+  {
+    "id": "melamine-matt",
+    "name": "Melamine Matt",
+    "category": "Melamine",
+    "finish": "MATT",
+    "image": "/branding/bucket_6.png",
+    "prices": {
+      "20 Ltr.": 6000,
+      "4 Ltr.": 1270,
+      "1 Ltr.": 320
+    }
+  },
+  {
+    "id": "stainers-all-shades",
+    "name": "Stainers (All Shades)",
+    "category": "Stainers",
+    "finish": "STAINERS",
+    "image": "/branding/bucket_2.png",
+    "prices": {
+      "200 ml": 75,
+      "100 ml": 40,
+      "50 ml": 22
+    }
+  },
+  {
+    "id": "paint-remover",
+    "name": "Paint Remover",
+    "category": "Paint Remover",
+    "finish": "REMOVER",
+    "image": "/branding/bucket_3.png",
+    "prices": {
+      "1 Ltr.": 210
+    }
+  },
+  {
+    "id": "nc-putty",
+    "name": "NC Putty",
+    "category": "NC Putty",
+    "finish": "NC PUTTY",
+    "image": "/branding/bucket_8.png",
+    "prices": {
+      "5 Kg": 790,
+      "1 Kg": 160,
+      "½ Kg": 85
+    }
+  },
+  {
+    "id": "nc-sanding-sealer",
+    "name": "NC Sanding Sealer",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_1.png",
+    "prices": {
+      "20 Ltr.": 5100,
+      "4 Ltr.": 1050,
+      "1 Ltr.": 265,
+      "½ Ltr.": 138
+    }
+  },
+  {
+    "id": "nc-sport-clear",
+    "name": "NC Sport Clear",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_1.png",
+    "prices": {
+      "20 Ltr.": 5600,
+      "4 Ltr.": 1150,
+      "1 Ltr.": 290,
+      "½ Ltr.": 151
+    }
+  },
+  {
+    "id": "nc-ind-clear",
+    "name": "NC IND Clear",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_1.png",
+    "prices": {
+      "20 Ltr.": 5200,
+      "4 Ltr.": 1074,
+      "1 Ltr.": 271,
+      "½ Ltr.": 143
+    }
+  },
+  {
+    "id": "nc-fb-colour",
+    "name": "NC FB Colour",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_2.png",
+    "prices": {
+      "20 Ltr.": 6000,
+      "4 Ltr.": 1230,
+      "1 Ltr.": 310,
+      "½ Ltr.": 160
+    }
+  },
+  {
+    "id": "nc-glossy-white",
+    "name": "NC Glossy White",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_3.png",
+    "prices": {
+      "20 Ltr.": 6000,
+      "4 Ltr.": 1230,
+      "1 Ltr.": 310,
+      "½ Ltr.": 160
+    }
+  },
+  {
+    "id": "nc-silver",
+    "name": "NC Silver",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_4.png",
+    "prices": {
+      "20 Ltr.": 6400,
+      "4 Ltr.": 1310,
+      "1 Ltr.": 330,
+      "½ Ltr.": 170
+    }
+  },
+  {
+    "id": "nc-gold",
+    "name": "NC Gold",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_5.png",
+    "prices": {
+      "20 Ltr.": 7600,
+      "4 Ltr.": 1550,
+      "1 Ltr.": 390,
+      "½ Ltr.": 200
+    }
+  },
+  {
+    "id": "nc-copper",
+    "name": "NC Copper",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_5.png",
+    "prices": {
+      "20 Ltr.": 7600,
+      "4 Ltr.": 1550,
+      "1 Ltr.": 390,
+      "½ Ltr.": 200
+    }
+  },
+  {
+    "id": "nc-ps-black",
+    "name": "NC P.S. Black",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_6.png",
+    "prices": {
+      "20 Ltr.": 5200,
+      "4 Ltr.": 1074,
+      "1 Ltr.": 271,
+      "½ Ltr.": 143
+    }
+  },
+  {
+    "id": "nc-ps-white",
+    "name": "NC P.S. White",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_6.png",
+    "prices": {
+      "20 Ltr.": 5600,
+      "4 Ltr.": 1150,
+      "1 Ltr.": 290,
+      "½ Ltr.": 150
+    }
+  },
+  {
+    "id": "nc-ps-grey",
+    "name": "NC P.S. Grey",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_6.png",
+    "prices": {
+      "20 Ltr.": 5400,
+      "4 Ltr.": 1110,
+      "1 Ltr.": 280,
+      "½ Ltr.": 145
+    }
+  },
+  {
+    "id": "nc-glossy-black",
+    "name": "NC Glossy Black",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_7.png",
+    "prices": {
+      "20 Ltr.": 5500,
+      "4 Ltr.": 1130,
+      "1 Ltr.": 285,
+      "½ Ltr.": 148
+    }
+  },
+  {
+    "id": "nc-brown",
+    "name": "NC Brown",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_7.png",
+    "prices": {
+      "20 Ltr.": 5500,
+      "4 Ltr.": 1130,
+      "1 Ltr.": 285,
+      "½ Ltr.": 148
+    }
+  },
+  {
+    "id": "nc-dark-brown",
+    "name": "NC Dark Brown",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_7.png",
+    "prices": {
+      "20 Ltr.": 5500,
+      "4 Ltr.": 1130,
+      "1 Ltr.": 285,
+      "½ Ltr.": 148
+    }
+  },
+  {
+    "id": "nc-red-oxide",
+    "name": "NC Red Oxide",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_8.png",
+    "prices": {
+      "20 Ltr.": 5500,
+      "4 Ltr.": 1130,
+      "1 Ltr.": 285,
+      "½ Ltr.": 148
+    }
+  },
+  {
+    "id": "nc-mehroon",
+    "name": "NC Mehroon",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_8.png",
+    "prices": {
+      "20 Ltr.": 5800,
+      "4 Ltr.": 1190,
+      "1 Ltr.": 300,
+      "½ Ltr.": 155
+    }
+  },
+  {
+    "id": "nc-red",
+    "name": "Red (NC Finish)",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_4.png",
+    "prices": {
+      "20 Ltr.": 5800,
+      "4 Ltr.": 1190,
+      "1 Ltr.": 300,
+      "½ Ltr.": 155
+    }
+  },
+  {
+    "id": "nc-yellow",
+    "name": "Yellow (NC Finish)",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_2.png",
+    "prices": {
+      "20 Ltr.": 5800,
+      "4 Ltr.": 1190,
+      "1 Ltr.": 300,
+      "½ Ltr.": 155
+    }
+  },
+  {
+    "id": "nc-green",
+    "name": "Green (NC Finish)",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_1.png",
+    "prices": {
+      "20 Ltr.": 5800,
+      "4 Ltr.": 1190,
+      "1 Ltr.": 300,
+      "½ Ltr.": 155
+    }
+  },
+  {
+    "id": "nc-blue",
+    "name": "Blue (NC Finish)",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_9.png",
+    "prices": {
+      "20 Ltr.": 5800,
+      "4 Ltr.": 1190,
+      "1 Ltr.": 300,
+      "½ Ltr.": 155
+    }
+  },
+  {
+    "id": "nc-ns-white",
+    "name": "N.S. White",
+    "category": "NC Finish",
+    "finish": "NC FINISH",
+    "image": "/branding/bucket_3.png",
+    "prices": {
+      "20 Ltr.": 6300,
+      "4 Ltr.": 1290,
+      "1 Ltr.": 325,
+      "½ Ltr.": 168
+    }
+  },
+  {
+    "id": "adhesive-sh-pouch",
+    "name": "S.H. Pouch",
+    "category": "Adhesive",
+    "finish": "ADHESIVE",
+    "image": "/branding/bucket_8.png",
+    "prices": {
+      "1 Kg": 68,
+      "½ Kg": 35,
+      "250 gm": 19,
+      "125 gm": 11.5
+    }
+  },
+  {
+    "id": "adhesive-sh",
+    "name": "S.H. Adhesive",
+    "category": "Adhesive",
+    "finish": "ADHESIVE",
+    "image": "/branding/bucket_8.png",
+    "prices": {
+      "5 Kg": 330,
+      "1 Kg": 68,
+      "½ Kg": 35,
+      "250 gm": 19,
+      "125 gm": 11.5,
+      "50 gm": 8.5
+    }
+  },
+  {
+    "id": "oxide-red",
+    "name": "Red Oxide Colour",
+    "category": "Oxide Colours",
+    "finish": "OXIDE",
+    "image": "/branding/bucket_4.png",
+    "prices": {
+      "25 Kg": 1150,
+      "1 Kg": 52,
+      "½ Kg": 28
+    }
+  },
+  {
+    "id": "oxide-yellow",
+    "name": "Yellow Oxide Colour",
+    "category": "Oxide Colours",
+    "finish": "OXIDE",
+    "image": "/branding/bucket_2.png",
+    "prices": {
+      "25 Kg": 1110,
+      "1 Kg": 52,
+      "½ Kg": 28
+    }
+  },
+  {
+    "id": "oxide-blue",
+    "name": "Blue Oxide Colour",
+    "category": "Oxide Colours",
+    "finish": "OXIDE",
+    "image": "/branding/bucket_9.png",
+    "prices": {
+      "25 Kg": 800,
+      "1 Kg": 50,
+      "½ Kg": 27
+    }
+  },
+  {
+    "id": "oxide-green",
+    "name": "Green Oxide Colour",
+    "category": "Oxide Colours",
+    "finish": "OXIDE",
+    "image": "/branding/bucket_1.png",
+    "prices": {
+      "25 Kg": 800,
+      "1 Kg": 50,
+      "½ Kg": 27
+    }
+  }
+]

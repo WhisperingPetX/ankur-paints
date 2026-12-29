@@ -1,7 +1,9 @@
+import catalogData from "./catalog_data.json";
+
 export interface Product {
   id: string;
   name: string;
-  category: "Interior Emulsion" | "Exterior Emulsion" | "Damp Proof" | "Wall Paint" | "Primers";
+  category: string;
   finish: string;
   image: string;
   badge?: string;

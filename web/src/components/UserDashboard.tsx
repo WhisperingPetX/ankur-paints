@@ -24,6 +24,7 @@ import {
   GalleryPhoto,
   CartItem,
   Order,
+  DEFAULT_PRODUCTS,
 } from "@/lib/store";
 import {
   fetchProducts,
@@ -82,7 +83,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
         fetchUserOrders(user.id),
         fetchUserProfile(user.id),
       ]);
-      setProducts(prods);
+      setProducts(prods.length > 0 ? prods : DEFAULT_PRODUCTS);
       setGallery(gal);
       setOrders(ords);
       if (prof?.avatar_url) setProfilePhoto(prof.avatar_url);
@@ -99,11 +100,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
   const categories = [
     "All Products",
-    "Interior Emulsion",
-    "Exterior Emulsion",
-    "Damp Proof",
-    "Wall Paint",
-    "Primers",
+    ...Array.from(new Set(products.map((p) => p.category))),
   ];
 
   const filteredProducts = products.filter((p) => {
